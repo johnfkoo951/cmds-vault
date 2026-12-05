@@ -1,7 +1,9 @@
 ---
-description: Health check the mothership vault by CMDS Process stage. Pass scope as inbox/connect/merge/develop/share/all. Surfaces orphans, broken wikilinks, contradictions, stale items, frontmatter v2 coverage gaps. Read-only — proposes fixes but does not apply them.
-allowed-tools: Read, Glob, Grep, Bash, AskUserQuestion
+description: "Health check the mothership vault by CMDS Process stage. Pass scope as inbox/connect/merge/develop/share/all. Surfaces orphans, broken wikilinks, contradictions, stale items, frontmatter v2 coverage gaps, folder-number collisions. Read-only by default — proposes fixes; applies them with Edit only after the user explicitly confirms (Step 4)."
+allowed-tools: Read, Glob, Grep, Bash, AskUserQuestion, Edit
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /lint — CMDS Vault Health Check
 
@@ -52,7 +54,7 @@ Checks:
 
 1. **Aging files**: any file unchanged > 90 days (use `find -mtime +90`). Propose: `/connect` or `/merge` or move to `09. Legacy/`
 2. **Possible duplicates**: filenames sharing > 80% similarity (e.g., `... 2.md`, `... 3.md` versions). Propose: pick canonical, archive others.
-3. **Empty / nearly empty**: files with body < 5 lines (could be lost captures). Propose: review or delete.
+3. **Empty / nearly empty**: files with body < 5 lines (could be lost captures). Carve-out: an empty note that other notes link to is an intentional **seed note** (the link was written before the note). Never propose deleting it; list such notes ranked by inbound link count as `/connect` candidates. Propose review or delete only for empty files with no inbound links.
 4. **Missing frontmatter**: files without YAML at top. Propose: add minimum 7 required properties.
 5. **Inbox subfolder counts**: any subfolder > 100 files. Propose: process via `/connect` or `/merge` in batches.
 
@@ -99,7 +101,7 @@ Checks:
 2. **Weak source backing**: `sourceNotes:` array with < 2 entries (synthesis should have ≥ 3 sources by definition). Propose: re-run `/merge` with more candidates or downgrade to `/connect` Theme.
 3. **Orphan synthesis**: 200 note with no inbound links from anywhere. Propose: link from MOC.
 4. **Missing `mergePurpose`**: post-2026-04-14 200 notes without `mergePurpose`. Propose: backfill via dialog.
-5. **Cross-vault refs missing `mainVaultRelated`**: 200 notes that reference LLM Wiki concepts in body but don't list them in frontmatter. Propose: backfill.
+5. **Cross-vault refs missing `wikiVaultRelated`**: 200 notes that reference LLM Wiki concepts in body but don't list them in frontmatter (`wikiVaultRelated:` — advanced-uri markdown links, see `.claude/rules/wikilink-rules.md` §6; skip when no satellite vault is in use). A text-form `mainVaultRelated: "→ LLM Wiki: …"` on a mothership note is the old form — list it as a migration candidate. Propose: backfill.
 6. **Stale Literature Reviews**: `210` notes with `date modified` > 180 days + recent inbox activity on same topic. Propose: refresh via `/merge`.
 
 ---
@@ -113,7 +115,7 @@ Targets:
 
 Checks:
 
-1. **Stale code in inbox**: Code files in `03-1. Claude Code (MBP)/` unchanged > 30 days, status `inProgress`. Propose: review/test/promote or delete.
+1. **Stale code in inbox**: Code files in any agent lane folder under `00. Inbox/03. AI Agent/` (e.g. `03-1. Claude Code/`, `03-5. Codex/`) unchanged > 30 days, status `inProgress`. Propose: review/test/promote or delete.
 2. **Untested prompts**: `492 Prompts` with no usage log / no example output. Propose: test before adding to prompt library.
 3. **Stale specialty notes**: 600 notes unchanged > 180 days. Propose: refresh from recent 200 Literature.
 4. **Missing `developSources:`**: artifacts without source linkage. Propose: backfill.
@@ -151,7 +153,23 @@ Across the resolved scope, compute:
 - % of files with all 7 required properties
 - % with English `description` (heuristic: contains ASCII alphabetic and ends with period)
 - % with 2026-04-14+ properties (`description` field)
-- Stale 5 system files: any of CLAUDE.md/AGENTS.md/CMDS.md/🏛 CMDS Guide.md/🏛 CMDS Head Quarter.md unchanged > 30 days
+- Stale system files (6): any of CLAUDE.md/AGENTS.md/CMDS.md/🏛 CMDS Guide.md/🏛 CMDS Head Quarter.md/DESIGN.md unchanged > 30 days
+
+### Step 2.5: Folder Numbering Collision Check (always reported)
+
+Two sibling folders must not share the same `NN.` number prefix. Run from the vault root:
+
+```bash
+# For the vault root and one level below: number prefixes used by 2+ sibling folders
+find . -maxdepth 2 -type d ! -path '*/.*' \
+	| awk -F/ '{ n=$NF; p=$0; sub(/\/[^\/]*$/, "", p); if (n ~ /^[0-9][0-9]\. /) print p "\t" substr(n, 1, 2) }' \
+	| sort | uniq -d
+```
+
+- Each output line is `{parent folder}<TAB>{number}`. Report it with `⚠` and name the folders that collide (e.g. `41. Guides` + `41. Manuals` under the same parent). No output means no collision.
+- Sub-numbered folders (`08-1. …`, `03-5. …`) are not `NN.` folders and are not counted.
+- Known pair: the starter ships `00. Inbox/08. Capture/` and `00. Inbox/08. Transcripts/` with the same number (see `.claude/rules/directory-structure.md`). Report it as known, not as a new collision.
+- Read-only: never rename automatically. Propose the fix only — renumber one folder, then update inbound references per `.claude/rules/file-move-rules.md`.
 
 ### Step 3: Report
 
@@ -167,6 +185,8 @@ Issues found: {total}
 📊 Frontmatter v2 coverage:
   All 7 required:     {p}% ({m}/{n})
   English description:{p}% ({m}/{n})
+
+📁 Folder numbering:   {no collisions | {parent}: {NN} used by {folders}}
 
 🔝 Recommended actions (top 3):
   1. {action} → run {command}
@@ -200,6 +220,7 @@ Then apply per chosen mode using Edit.
 - ❌ Running `all` scope for casual checks. Default to specific scope.
 - ❌ Reading every file fully — use Glob + frontmatter-only Read for speed.
 - ❌ Flagging orphans on notes that are intentionally orphan (e.g., daily notes). Skip files in `00. Inbox/01. Daily Notes/` for orphan checks.
+- ❌ Proposing to delete seed notes or to remove unresolved wikilinks. A link to a note that is not written yet (and the empty note Obsidian may create for it) is an intentional seed. Report seeds as `/connect` candidates, and call a link broken only when its target was deleted or renamed.
 
 ## Notes
 

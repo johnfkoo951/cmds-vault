@@ -1,7 +1,9 @@
 ---
-description: Search the mothership (and optionally LLM Wiki satellite) for an answer using qmd. Synthesize the answer in conversation. If the answer is wiki-worthy, propose to file it back into the appropriate CMDS category (NOT a separate /queries folder — every note can be both source and result).
-allowed-tools: Read, Glob, Grep, AskUserQuestion, mcp__qmd__query, mcp__qmd__get
+description: "Search the mothership (and optionally LLM Wiki satellite) for an answer using qmd. Synthesize the answer in conversation. If the answer is wiki-worthy, propose to file it back into the appropriate CMDS category (NOT a separate /queries folder — every note can be both source and result)."
+allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, mcp__qmd__query, mcp__qmd__get
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /query — CMDS Vault Query (search + synthesize + optional file-back)
 
@@ -47,6 +49,11 @@ mcp__qmd__query(
 ```
 
 For mothership: also Grep for keyword hits in `30. Permanent Notes/`, `60. Collections/`, `70. Outputs/` — qmd may not index these depending on configuration.
+
+#### Korean `lex` queries — keywords, not sentences
+
+- qmd `lex` joins every word of the query with prefix AND. A Korean question sentence (`지식관리를 어떻게 시작해야 하나요`) turns its particles and endings into required words and returns almost nothing. The keyword form of the same question (`지식관리 시작`) returns results.
+- For a Korean question, put only the content words in `lex` (drop particles and endings). Keep the full sentence in `vec` and `hyde`.
 
 ### Step 3: Read Top Results
 
@@ -133,7 +140,7 @@ Write the synthesized answer as a new note with frontmatter:
 ---
 type: note
 aliases: []
-description: {English 1-2 sentences — what this note answers + when to reference}
+description: "{English 1-2 sentences — what this note answers + when to reference}"
 author:
   - "[[Me]]"
 date created: {today}
@@ -150,8 +157,10 @@ querySources:
   - "[[Source B]]"
 related:
   - "[[Related note 1]]"
-mainVaultRelated:
-  - "→ LLM Wiki: {satellite page}"
+wikiVaultRelated:  # optional — only when a satellite wiki vault is in use
+  - "[LLM Wiki: {satellite page}](obsidian://advanced-uri?vault=CMDS_LLM_Wiki&filepath={URL-encoded path}.md)"
+  # vault= is your satellite vault's name. Without the Advanced URI plugin use obsidian://open?vault=...&file={path without .md}
+  # Format: .claude/rules/wikilink-rules.md §6
 ---
 ```
 
@@ -185,6 +194,7 @@ Next suggestion:
 - ❌ **Saving every answer** — fact lookups and casual questions don't deserve a note. Apply Wiki-worthiness judgment.
 - ❌ **Skipping LLM Wiki when topic warrants it** — per memory rule, LLM/agent/KM topics should hit qmd `wiki` collection by default.
 - ❌ **Fake citations** — only list `querySources` for notes actually read in Step 3.
+- ❌ **Korean question sentences in `lex`** — particles and endings are ANDed and the search returns almost nothing. Put content-word keywords in `lex`.
 
 ## Notes
 
