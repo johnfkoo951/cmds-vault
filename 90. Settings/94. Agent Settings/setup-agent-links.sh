@@ -2,19 +2,25 @@
 # setup-agent-links.sh — recreate the agent dotfolder symlinks for this vault.
 #
 # The canonical agent settings live in a normal (synced) folder:
-#   90. Settings/94. Agent Settings/claude/
-# and .claude/ points at it with RELATIVE symlinks:
+#   90. Settings/94. Agent Settings/
+# and the dotfolders point at it with five RELATIVE symlinks:
 #   .claude/agents   -> ../90. Settings/94. Agent Settings/claude/agents
 #   .claude/commands -> ../90. Settings/94. Agent Settings/claude/commands
 #   .claude/rules    -> ../90. Settings/94. Agent Settings/claude/rules
 #   .claude/skills   -> ../90. Settings/94. Agent Settings/claude/skills
+#   .agents/skills   -> ../90. Settings/94. Agent Settings/agents/skills
 # Add a hooks/ folder to the canonical claude/ folder and to LINKS if you use hooks.
+#
+# It also copies machine-local config files that are missing (they are never
+# overwritten). Their source copies live in "90. Settings/94. Agent Settings/local-files/":
+#   .gemini/settings.json  <- local-files/gemini-settings.json
 #
 # Run it once per machine, or again whenever the links are missing
 # (ZIP downloads, Windows checkouts, Obsidian Sync copies can flatten them).
 # Safe to re-run: correct links are left alone, stray copies are backed up.
 #
 # Usage:  bash "90. Settings/94. Agent Settings/setup-agent-links.sh" [--check]
+#   --check  change nothing, report how many problems there are, exit 1 if any.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -31,6 +37,12 @@ LINKS=(
 	".claude/commands|$CANON/claude/commands"
 	".claude/rules|$CANON/claude/rules"
 	".claude/skills|$CANON/claude/skills"
+	".agents/skills|$CANON/agents/skills"
+)
+
+# "<machine-local file>|<source copy relative to vault root>"
+LOCAL_FILES=(
+	".gemini/settings.json|$CANON/local-files/gemini-settings.json"
 )
 
 stamp="$(date +%Y%m%d-%H%M%S)"
@@ -87,6 +99,27 @@ for entry in "${LINKS[@]}"; do
 	fi
 	ln -s "$rel" "$link"
 	echo "linked   $link -> $rel"
+done
+
+# Machine-local files: copy the source only when the target is missing.
+for entry in "${LOCAL_FILES[@]}"; do
+	dest="${entry%%|*}"
+	src="${entry#*|}"
+
+	if [[ -e "$dest" ]]; then
+		echo "ok       $dest"
+		continue
+	fi
+	if [[ ! -f "$src" ]]; then
+		echo "MISSING  $src (source copy for $dest not found — did Sync/ZIP bring it?)" >&2
+		problems=$((problems + 1)); continue
+	fi
+	if (( CHECK_ONLY )); then
+		echo "MISSING  $dest (run without --check to copy it from $src)"; problems=$((problems + 1)); continue
+	fi
+	mkdir -p "$(dirname "$dest")"
+	cp "$src" "$dest"
+	echo "copied   $src -> $dest"
 done
 
 # Obsidian Sync and ZIP extraction can drop the executable bit.
