@@ -99,20 +99,22 @@ Windows: `powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Setti
 수동으로 할 때:
 
 ```bash
-cd <vault-path>
-mkdir -p .claude .agents .gemini
-for d in agents commands rules skills; do
-  [ -e ".claude/$d" ] && ! [ -L ".claude/$d" ] && mv ".claude/$d" ".claude/${d}_backup"
-  ln -sfn "../90. Settings/94. Agent Settings/claude/$d" ".claude/$d"
-done
-[ -e .agents/skills ] && ! [ -L .agents/skills ] && mv .agents/skills .agents/skills_backup
-ln -sfn "../90. Settings/94. Agent Settings/agents/skills" .agents/skills
-[ -e .gemini/settings.json ] || cp "90. Settings/94. Agent Settings/local-files/gemini-settings.json" .gemini/settings.json
-ls -l .claude .agents  # l로 시작하면 symlink — 확인 후 *_backup 내용을 정본에 합치고 삭제
+cd "<vault-path>" && [ -d "90. Settings/94. Agent Settings/claude" ] && {
+  mkdir -p .claude .agents .gemini
+  for d in agents commands rules skills; do
+    [ -e ".claude/$d" ] && ! [ -L ".claude/$d" ] && mv ".claude/$d" ".claude/${d}_backup"
+    ln -sfn "../90. Settings/94. Agent Settings/claude/$d" ".claude/$d"
+  done
+  [ -e .agents/skills ] && ! [ -L .agents/skills ] && mv .agents/skills .agents/skills_backup
+  ln -sfn "../90. Settings/94. Agent Settings/agents/skills" .agents/skills
+  [ -e .gemini/settings.json ] || cp "90. Settings/94. Agent Settings/local-files/gemini-settings.json" .gemini/settings.json
+  ls -l .claude .agents
+}
 ```
 
-볼트 루트에서 실행한다. `ln -sfn` 이라 링크가 이미 걸려 있어도 다시 돌릴 수 있다 (`ln -s` 는 기존 링크를 따라가 정본 폴더 안에 끊어진 링크를 만든다).
-
+- `<vault-path>` 자리에 볼트 경로를 큰따옴표 안에 넣는다. 경로가 틀렸거나 볼트 루트가 아니면 블록 전체가 아무 일도 하지 않는다. `cd` 가 실패한 채 뒤 줄이 돌면 지금 있는 폴더의 `.claude`·`.agents` 를 건드리므로 `&&` 와 `{ }` 로 묶었다.
+- `ls -l` 에서 줄이 `l` 로 시작하면 symlink 다. `*_backup` 이 생겼으면 내용을 정본에 합친 뒤 정리한다.
+- `ln -sfn` 이라 링크가 이미 걸려 있어도 다시 돌릴 수 있다 (`ln -s` 는 기존 링크를 따라가 정본 폴더 안에 끊어진 링크를 만든다).
 - 훅(`hooks/`)을 쓰기 시작하면 정본 `claude/hooks/` 를 만들고 같은 방식으로 링크한다. Obsidian Sync 는 실행 권한을 떨어뜨리므로 머신마다 `chmod +x` 가 필요하고, `.sh` 는 Sync 설정의 **"기타 파일 유형(other file types)"** 을 켜야 넘어온다.
 
 ## CMDS Categories (100-900)
