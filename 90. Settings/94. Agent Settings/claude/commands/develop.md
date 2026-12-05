@@ -1,13 +1,15 @@
 ---
-description: Apply methods to data, build artifacts (code/prompts/curriculum/specialty deepening). Auto-detects input type and proposes appropriate output. Outputs first to 00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/ per file-creation-rules.
+description: "Apply methods to data, build artifacts (code/prompts/curriculum/specialty deepening). Auto-detects input type and proposes appropriate output. Code outputs start in the current agent lane under 00. Inbox/03. AI Agent/ per file-creation-rules."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__qmd__query, Skill
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /develop — CMDS Develop Stage (Apply Methods, Build Artifacts)
 
 Take methodologies (`📖 400`), data (`📖 300`), and accumulated expertise (`📖 600`) and produce **executable or reusable artifacts**: code, prompts, curriculum modules, tool docs, deepened specialty notes.
 
-> **🧭 Prerequisite**: `CMDS.md` for category context. **All code/script outputs MUST land in `00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/` first** per `.claude/rules/file-creation-rules.md`. After user validation, they may be promoted to permanent locations.
+> **🧭 Prerequisite**: `CMDS.md` for category context. **All code/script outputs MUST land in `00. Inbox/03. AI Agent/{current agent lane}/` first** per `.claude/rules/file-creation-rules.md`. `{current agent lane}` is the lane folder of the agent running this command (lane names are in that rule file; the starter ships `03. AI Agent/` with no lane folders, so create yours on first use). After user validation, they may be promoted to permanent locations.
 
 ## Input
 
@@ -22,14 +24,16 @@ Take methodologies (`📖 400`), data (`📖 300`), and accumulated expertise (`
 
 | Artifact | Output destination | Frontmatter `CMDS:` | Suggested `index:` |
 |----------|-------------------|----------------------|--------------------|
-| **Code/Script (analysis)** | `00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/YYYY-MM-DD-{name}.{ext}` | `"[[📚 491 Codes]]"` | `"[[🏷 Syntax and Codes]]"` |
+| **Code/Script (analysis)** | `00. Inbox/03. AI Agent/{current agent lane}/YYYY-MM-DD-{name}.{ext}` | `"[[📚 491 Codes]]"` | `"[[🏷 Syntax and Codes]]"` |
 | **Reusable Prompt** | Same inbox path → after review, move to `50. Assets/51. Prompt/` | `"[[📚 492 Prompts]]"` | `"[[🏷 Prompts]]"` |
 | **Specialty Deepening** | `30. Permanent Notes/{title}.md` (update/create) | `"[[📚 6XX]]"` (per topic) | `"[[🏷 Research Notes]]"` |
 | **Tool Doc / How-to** | `40. Docs/46. My Docs/` | `"[[📚 5XX Product]]"` | `"[[🏷 Guideline]]"` |
 | **Curriculum Module** | `70. Outputs/73. Courses/` | `"[[📚 841 Curriculum]]"` | `"[[🏷 Lecture Notes]]"` |
-| **Automation Script** | `00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/{project-folder}/` | `"[[📚 493 Scripts]]"` | `"[[🏷 Syntax and Codes]]"` |
+| **Automation Script** | `00. Inbox/03. AI Agent/{current agent lane}/{project-folder}/` | `"[[📚 493 Scripts]]"` | `"[[🏷 Syntax and Codes]]"` |
 
 Per 🏛 CMDS Guide: `CMDS:` = 📚 specific subcategory · `index:` = 🏷 Index note.
+
+Sub-folders named in this table (`50. Assets/51. Prompt/`, `40. Docs/46. My Docs/`, `70. Outputs/73. Courses/`) are not shipped with the starter. Create one the first time you need it.
 
 ## Process
 
@@ -108,7 +112,7 @@ Based on artifact type, search for the necessary inputs:
 ---
 type: {note | curriculum | api | etc.}
 aliases: []
-description: {English 1-2 sentences}
+description: "{English 1-2 sentences}"
 author:
   - "[[Me]]"
 date created: {today}
@@ -180,7 +184,7 @@ Next suggestion:
 
 ## Anti-patterns
 
-- ❌ Writing code directly to `30. Permanent Notes/` or other CMDS categories — must go through `00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/` first.
+- ❌ Writing code directly to `30. Permanent Notes/` or other CMDS categories — must go through `00. Inbox/03. AI Agent/{current agent lane}/` first.
 - ❌ Skipping the artifact-type dialog when confidence is mixed — wrong type means wrong output destination.
 - ❌ Bundling unrelated artifacts in one /develop call — split into multiple calls if user request mixes types.
 - ❌ For multi-file code projects, scattering files in inbox root — always create a `YYYY-MM-DD-project-name/` subfolder.

@@ -39,7 +39,7 @@ This skill is **text-or-voice agnostic**. If the user is in voice mode (Gobi Des
 | Vault root reachable | `ls CMDS.md WELCOME.md` | both files exist | Run from inside cloned `cmds-vault/` folder |
 | Claude Code installed | `claude --version` | version string | `npm install -g @anthropic-ai/claude-code` |
 | `BRAIN.md` placeholder check | `grep -c '(your name)' BRAIN.md` | `1` (placeholder still there) | If `0`: BRAIN already personalized — confirm user wants to overwrite or skip to Step 5 |
-| `[[Me]]` placeholder in user-scope | `grep -rln '\[\[Me\]\]' --include='*.md' BRAIN.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates" 2>/dev/null` | non-zero or empty (both OK) | This is the user-scope only. System files retain `[[구요한]]` and are NOT touched. |
+| `[[Me]]` placeholder in user-scope | `grep -rln '\[\[Me\]\]' --include='*.md' BRAIN.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates" 2>/dev/null` | non-zero or empty (both OK) | This is the user-scope only. System files retain `[[구요한]]` and are NOT touched. |
 | `30. Permanent Notes/` empty | `ls "30. Permanent Notes/" \| grep -v gitkeep` | empty output | If has notes: confirm with user before adding stubs |
 | Vault template version | `cat VERSION` (or `grep template-version README.md`) | semver string (e.g. `1.0.0`) | If missing: pre-versioning starter — proceed but advise user to upgrade |
 
@@ -58,7 +58,7 @@ Then check if the user has already done the WELCOME author batch-replace **in us
 grep -rln '\[\[Me\]\]' --include='*.md' \
   BRAIN.md BRAIN_PROMPT.md \
   "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" \
-  "90. Settings/91. Templates" 2>/dev/null | head -3
+  "90. Settings/97. Templates" 2>/dev/null | head -3
 ```
 
 - If output is empty → user has either already personalized or has no user-scope notes yet → **skip Step 1·2**, go to Step 3 (still confirm operator wikilink choice for naming new stubs in Step 5)
@@ -79,14 +79,14 @@ Capture the choice. Confirm before proceeding.
 
 ⚠️ **Scope policy** (Jin's feedback, 2026-05-02):
 - **System files retain `author: [[구요한]]`** — upstream attribution. **Never replace.**
-- **User-scope only** gets `[[Me]]` → `[[<NAME>]]`: BRAIN.md, BRAIN_PROMPT.md, `00. Inbox/`, `30. Permanent Notes/`, `20. Literature Notes/`, `60. Collections/`, `90. Settings/91. Templates/`.
+- **User-scope only** gets `[[Me]]` → `[[<NAME>]]`: BRAIN.md, BRAIN_PROMPT.md, `00. Inbox/`, `30. Permanent Notes/`, `20. Literature Notes/`, `60. Collections/`, `90. Settings/97. Templates/`.
 
 Reuse [[WELCOME]] § "1B. Run the user-scope author batch-replace ritual". Either:
 
 **Option A (Claude Code in-context)**:
 ```
 Batch-replace [[Me]] with [[<NAME>]] in user-scope only — exclude system files.
-INCLUDE: BRAIN.md, BRAIN_PROMPT.md, "00. Inbox/", "30. Permanent Notes/", "20. Literature Notes/", "60. Collections/", "90. Settings/91. Templates/".
+INCLUDE: BRAIN.md, BRAIN_PROMPT.md, "00. Inbox/", "30. Permanent Notes/", "20. Literature Notes/", "60. Collections/", "90. Settings/97. Templates/".
 EXCLUDE (system file authorship — leave [[구요한]]): vault root system .md files (CLAUDE/AGENTS/CMDS/Guide/HQ/WELCOME/README), .claude/, 90. Settings/94. Agent Settings/, 90. Settings/91. Skills/, 90. Settings/92. Prompts/.
 Note: Body-text [[Me]] inside EXCLUDED files (frontmatter examples) is intentionally a placeholder for future user notes — leave unchanged.
 Use exact-string replace (case-sensitive). Verify zero residual [[Me]] in INCLUDE scope only.
@@ -95,14 +95,14 @@ Use exact-string replace (case-sensitive). Verify zero residual [[Me]] in INCLUD
 **Option B (shell)**:
 ```bash
 # User-scope replacement only — system files untouched
-for target in BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates"; do
+for target in BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates"; do
   if [ -e "$target" ]; then
     find "$target" -name '*.md' -type f -exec sed -i '' 's/\[\[Me\]\]/[[<NAME>]]/g' {} + 2>/dev/null
   fi
 done
 
 # Verify zero residue in user scope (do NOT verify system files — they intentionally retain [[Me]] in body examples + [[구요한]] in frontmatter)
-grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates" 2>/dev/null && echo "REMAINING ABOVE" || echo "USER-SCOPE CLEAN"
+grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates" 2>/dev/null && echo "REMAINING ABOVE" || echo "USER-SCOPE CLEAN"
 ```
 
 Read the verification output to user. If "USER-SCOPE CLEAN", proceed. If `BRAIN.md` was empty/unchanged (system files exclude scope is correctly skipped), that's expected.
@@ -296,7 +296,7 @@ If the user says "continue onboarding" / "온보딩 이어서" / "where was I", 
 grep -rln '\[\[Me\]\]' --include='*.md' \
   BRAIN.md BRAIN_PROMPT.md \
   "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" \
-  "90. Settings/91. Templates" 2>/dev/null > /tmp/me_residue
+  "90. Settings/97. Templates" 2>/dev/null > /tmp/me_residue
 [ -s /tmp/me_residue ] && echo "Step 2 NOT done — [[Me]] still in user scope" || echo "Step 1·2 done (user scope clean)"
 
 # Step 4 — BRAIN.md personalized?

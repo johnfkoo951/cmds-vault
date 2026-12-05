@@ -1,7 +1,9 @@
 ---
-description: Scan 00. Inbox/ subfolders, present a count snapshot, then use AskUserQuestion to route the user to the appropriate CMDS Process command (/connect, /merge, /develop, /share).
-allowed-tools: Read, Glob, Bash, AskUserQuestion, mcp__qmd__query
+description: "Scan 00. Inbox/ subfolders, present a count snapshot, then use AskUserQuestion to route the user to the appropriate CMDS Process command (/connect, /merge, /develop, /share)."
+allowed-tools: Read, Glob, Bash, AskUserQuestion, Skill, mcp__qmd__query
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /inbox — CMDS Inbox Scanner & Router
 
@@ -27,16 +29,16 @@ Inspect the following paths under `00. Inbox/`. Use `Glob` for each, count `*.md
 |-----------|----------------|
 | `01. Daily Notes/` | Daily journals, planners, weekly notes |
 | `02. Clippings/` | Web clippings, literature notes |
-| `03. AI Agent/` | Code outputs from Claude Code / OpenClaw |
+| `03. AI Agent/` | Code outputs from coding agents, one lane folder per agent (Claude Code, Codex, Antigravity, …) |
 | `04. Excalidraw/` | Visual diagrams |
 | `05. Canvas/` | Canvas notes |
 | `06. Automation/` | n8n / Make.com workflow notes |
-| `06. GenAI Chats/` | ChatGPT / Claude conversation logs |
 | `07. App Sync/` | External app sync (Bear, Antigravity, etc.) |
+| `08. Capture/` | Capture landing folder (`captures_dir` in `orchestrator.yaml`) |
 | `08. Transcripts/` | Raw transcript landing lanes (Plaud / STT / Manual) |
 | `09. Legacy/` | Archived legacy content |
-| `_Gobi_Captures/` | Gobi Desktop captures |
 | `(root)` | Uncategorized loose files |
+| (not in this table) | Any other folder found by `ls -d "00. Inbox"/*/` — include it in the counts and mark it as not listed in `directory-structure.md` |
 
 Also compute **age buckets** for the largest 1~2 subfolders (using `Bash` `find ... -mtime`):
 - `< 7 days`, `7~30 days`, `30~90 days`, `> 90 days`
@@ -54,11 +56,10 @@ Output a table:
 04. Excalidraw       {n} files
 05. Canvas           {n} files
 06. Automation       {n} files
-06. GenAI Chats      {n} files
 07. App Sync         {n} files
+08. Capture          {n} files
 08. Transcripts      {n} files
 09. Legacy           {n} files
-_Gobi_Captures       {n} files
 (root, uncategorized){n} files
 ────────────────────────────────────────────
 Total                {N} files
@@ -78,7 +79,7 @@ Header: "Inbox scope"
 multiSelect: true
 Options:
   - "02. Clippings (Recommended)" — 웹 기사·논문 클리핑. /connect 또는 /merge에 적합
-  - "06. GenAI Chats" — AI 대화 로그. /merge로 정수만 추출하기 좋음
+  - "08. Capture" — 빠르게 받아 둔 캡처. /connect로 분류부터
   - "01. Daily Notes" — 회고에서 Theme 발굴. /connect에 적합
   - "Root (uncategorized)" — 미분류 루트 파일. /connect로 분류부터
 ```
@@ -95,7 +96,7 @@ After scope is determined, recommend the most appropriate CMDS Process stage com
 |----------------|------------------------|
 | 02. Clippings (rich literature) | `/merge` — N→1 합성 |
 | 02. Clippings (light snippets) | `/connect` — Theme stub 빠르게 |
-| 06. GenAI Chats | `/merge` — 대화에서 정수 추출 |
+| 08. Capture | `/connect` — 캡처를 Theme stub 으로 |
 | 01. Daily Notes | `/connect` — 회고에서 Theme 발굴 |
 | 03. AI Agent | `/develop` 또는 `/share` (이미 코드/초안) |
 | Root uncategorized | `/connect` — 분류 + Theme 등록 |
@@ -133,7 +134,7 @@ Output a clear hand-off message:
 또는 자동 실행을 원하시면 "고고" 라고 답해주세요 — 곧바로 {command}을 실행합니다.
 ```
 
-If user replies "고고" or equivalent, immediately invoke the chosen command in the same session. Pass the selected subfolder paths as the argument.
+If user replies "고고" or equivalent, immediately invoke the chosen command in the same session through the `Skill` tool. Pass the selected subfolder paths as the argument.
 
 ## Notes
 

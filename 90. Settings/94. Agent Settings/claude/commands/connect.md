@@ -1,7 +1,9 @@
 ---
-description: Capture & triage inbox items into 100 Themes (interest/topic/variable/terminology). Auto-classifies via LLM inference, auto-dedupes via qmd, auto-creates lightweight stub notes. Low-friction — only asks the user at decision points.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__qmd__query
+description: "Capture & triage inbox items into 100 Themes (interest/topic/variable/terminology). Auto-classifies via LLM inference, auto-dedupes via qmd, auto-creates lightweight stub notes. Low-friction — only asks the user at decision points."
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__qmd__query, Skill
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /connect — CMDS Connect Stage (Capture & Triage to 100 Themes)
 
@@ -9,7 +11,7 @@ Convert raw inbox items into structured Theme entries (`📖 100 Themes`). This 
 
 > **🧭 Prerequisite**: Read `CMDS.md` once per session for category context. Output goes to `30. Permanent Notes/` with:
 > - `CMDS: "[[📚 10N {Subcategory}]]"` — the specific 📚 subcategory (101/102/103/104), NOT the 📖 top-level
-> - `index: "[[🏷 Research Notes]]"` — a 🏷 Index note under `90. Settings/96. Index/`
+> - `index: "[[🏷 Research Notes]]"` — a 🏷 Index note (an aggregator note; the starter ships none, so create one the first time you need it)
 >
 > Per 🏛 CMDS Guide: `CMDS:` = 📚 subcategory · `index:` = 🏷 Index note. (CMDS uses metadata-based categorization, not physical 100/200 folders.)
 
@@ -17,9 +19,9 @@ Convert raw inbox items into structured Theme entries (`📖 100 Themes`). This 
 
 `$ARGUMENTS`
 
-- A **subfolder name** (e.g. `02. Clippings`, `06. GenAI Chats`, `Root`)
+- A **subfolder name** (e.g. `02. Clippings`, `08. Capture`, `Root`)
 - A **specific filename** to triage one item
-- **Blank**: invoke `/inbox` first to determine scope
+- **Blank**: invoke `/inbox` first to determine scope (through the `Skill` tool)
 
 ## Theme Type Routing
 
@@ -123,7 +125,7 @@ For each NEW candidate, create a stub note in `30. Permanent Notes/` with:
 type: note
 aliases:
   - {short alias if applicable}
-description: {1-2 sentence English summary — what the theme is + when to reference}
+description: "{1-2 sentence English summary — what the theme is + when to reference}"
 author:
   - "[[Me]]"
 date created: {today YYYY-MM-DD}
@@ -164,7 +166,7 @@ sourceInbox:
 - [ ] YAML uses 2 SPACES, body uses TAB
 - [ ] Wikilinks in YAML are quoted: `"[[...]]"`
 - [ ] All 7 required properties present (type, aliases, description, author, date created/modified, tags)
-- [ ] `description` is in English, 1-2 sentences
+- [ ] `description` is in English, 1-2 sentences, wrapped in double quotes
 - [ ] `CMDS:` points to 📚 subcategory (101/102/103/104) — NOT 📖 top-level
 - [ ] `index:` points to a 🏷 Index note (default `[[🏷 Research Notes]]`) — NOT a 📚
 - [ ] Filename follows existing conventions (emoji prefix per file-prefix rules if applicable)
