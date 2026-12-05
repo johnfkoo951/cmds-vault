@@ -28,7 +28,7 @@ Activate on any of:
 2. **Two signals, one lens** — combine declarative (CMDS.md `Current Focus Areas`) and descriptive (Permanent Notes' actual `CMDS:` metadata distribution) into a single "active categories" view at HQ top.
 3. **Idempotent** — running this skill multiple times must produce stable output (or strictly newer; never accumulate stale entries).
 4. **Reversible** — Focus Lens lives between explicit HTML markers (`<!-- focus-lens-start -->` ... `<!-- focus-lens-end -->`). User can clear it at any time by deleting between the markers.
-5. **Not authoritative** — the Focus Lens is a *view*, not a source of truth. The 91 categories below it remain the canonical reference.
+5. **Not authoritative** — the Focus Lens is a *view*, not a source of truth. The 87 subcategories below it remain the canonical reference.
 
 ## Pre-boarding (verify before starting)
 
@@ -112,7 +112,7 @@ Template (the agent fills in `<...>` from Step 0/1):
 - Permanent Notes: **<N>** · Inbox items: **<N>** · Total wikilinks: **<N>**
 - Last lens refresh: **<YYYY-MM-DD>** (from `cmds-maintenance` skill)
 
-> The full 91-category navigation continues below. This lens does not replace it — only surfaces what's currently most active in your vault.
+> The full 87-subcategory navigation continues below. This lens does not replace it — only surfaces what's currently most active in your vault.
 <!-- focus-lens-end -->
 ```
 
@@ -146,7 +146,7 @@ grep "Last update:" "🏛 CMDS Head Quarter.md" | head -1
 
 ### Step 5 — Wrap-up (5 sec)
 
-> **Agent says**: "Focus Lens refreshed. <N> declared focus areas, top <M> active CMDS categories shown. The full 91-category list is unchanged below. Ran in <X> seconds."
+> **Agent says**: "Focus Lens refreshed. <N> declared focus areas, top <M> active CMDS categories shown. The full 87-subcategory list is unchanged below. Ran in <X> seconds."
 
 Total time budget: ~1 minute.
 
@@ -182,4 +182,4 @@ This skill is single-shot per invocation; no multi-step state to resume. If inte
 - [[CMDS]] — input source (`Current Focus Areas` section)
 - `30. Permanent Notes/` — input source (frontmatter `CMDS:` distribution)
 - Sister skill: `90. Settings/91. Skills/cmds-onboarding/SKILL.md` (one-shot setup; this skill = recurring refresh)
-- Origin: feedback from [[김진영]] (Jin Kim) on cmds-onboarding 2026-05-02 — *"HQ 목차도 개인 맞춤화되면 좋겠는데"* (CHANGELOG v1.0.0)
+- Origin: feedback from Jin Kim (ai4pkm-vault author) on cmds-onboarding 2026-05-02 — *"HQ 목차도 개인 맞춤화되면 좋겠는데"* (CHANGELOG v1.0.0)

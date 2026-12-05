@@ -134,7 +134,7 @@ After install:
 
 ## Related
 
-- Upstream template (graduation target): `/Users/lifidea/dev/cmds-llm-wiki-v1.3.0/`
+- Upstream template (graduation target): `<path-to>/cmds-llm-wiki/`
 - Sister skills: `90. Settings/91. Skills/{gobi-cli,cmds-onboarding,cmds-maintenance,daily-book-update}/`
 - CMDS rules: cmds-vault `CLAUDE.md` + cmds-system-files `rules/{indentation,frontmatter-standard,wikilink}-rules.md`
 - Karpathy gist: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f

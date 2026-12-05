@@ -7,7 +7,7 @@ description: "Context and philosophy guide for all LLM assistants working with t
 author:
   - "[[구요한]]"
 date created: 2025-10-22T21:52
-date modified: 2026-10-31
+date modified: 2026-12-05
 tags:
   - CMDS
   - system
@@ -24,9 +24,10 @@ optional-for:
 token-estimate: 8500
 CMDS: "[[📚 601 Knowledge Management]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.7"
+version: "2.8"
 status: completed
 changelog:
+  - "2.8 (2026-12-05): cmds-vault v1.4.0 — Head Quarter count corrected to 87 subcategories, agent settings and command source location stated as canonical in 94. Agent Settings (.claude and .agents are links), pointer to AGENTS.md for other harnesses, banner date."
   - "2.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "2.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "2.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -37,7 +38,7 @@ changelog:
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, AI Tools 업데이트"
 ---
 
-> **🔄 Last Updated: 2026-05-30** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
+> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # CMDS.md
 
@@ -76,7 +77,7 @@ This vault has **6 core system files** that complement each other. You are curre
 
 | File                        | Your Use Case      | Key Content                         |
 | --------------------------- | ------------------ | ----------------------------------- |
-| **🏛 CMDS Head Quarter.md** | Quick navigation   | 91 category links                   |
+| **🏛 CMDS Head Quarter.md** | Quick navigation   | 87 subcategory links                |
 | **🏛 CMDS Guide.md**        | Standards reference | Properties templates, naming rules  |
 
 **🎨 Visual Language** (loaded when producing visual artifacts):
@@ -531,7 +532,7 @@ tags: []        # Topical tags
 ### AI-Generated Content
 - **Prompts Library**: [[📚 492 Prompts]] — Reusable prompt templates
 - **Code Snippets**: [[📚 491 Codes]] — AI-generated and human-curated code
-- **Agent Settings**: `.claude/{agents,commands,rules,skills}/` 가 default 위치. Multi-machine sync 시 `90. Settings/94. Agent Settings/claude/` 를 원본으로 두고 symlink 권장.
+- **Agent Settings**: 정본은 `90. Settings/94. Agent Settings/` 아래에 있다 (`claude/{agents,commands,rules,skills}` 와 `agents/skills`). `.claude/{agents,commands,rules,skills}` 와 `.agents/skills` 는 그 폴더를 가리키는 symlink 다.
 
 ---
 
@@ -546,6 +547,7 @@ tags: []        # Topical tags
 - `05. Canvas/` — Canvas notes
 - `06. Automation/` — Automation workflows
 - `07. App Sync/` — External app sync
+- `08. Capture/` — Capture landing folder
 - `08. Transcripts/` — Raw transcript landing lanes (Plaud / STT / Manual)
 - `09. Legacy/` — Legacy and archived content
 
@@ -582,7 +584,8 @@ Attachments, web articles, Zotero references, books
 ### 90. Settings/ — System Configuration
 - `91. Skills/` — User-installed skills (gobi-onboarding, gobi-cli 등)
 - `92. Prompts/` — Prompt library (CBH 등)
-- `94. Agent Settings/` — AI agent configs (claude/{commands,rules,skills,agents})
+- `93. Gobi Settings/` — Gobi integration (Bases, Chats, Logs, Tasks)
+- `94. Agent Settings/` — AI agent configs (claude/{agents,commands,rules,skills}, agents/skills, local-files, setup-agent-links scripts)
 
 ---
 
@@ -681,7 +684,7 @@ Plus cross-cutting utilities (`/inbox`, `/lint`, `/query`, `/status`).
 - **Weekly**: `/lint inbox` → `/merge {topic}` → `/share` (if applicable)
 - **Project work**: `/query {topic}` → `/merge {topic}` → `/develop` or `/share`
 
-> For command implementation details, see [[CLAUDE]] "CMDS Process Command Suite (2026-04-14+)" section. Command source files live in `.claude/commands/`.
+> For command implementation details, see [[CLAUDE]] "CMDS Process Command Suite (2026-04-14+)" section. Command source files live in `90. Settings/94. Agent Settings/claude/commands/` (`.claude/commands` is a symlink to that folder). To run the same 8 operations from Codex, Antigravity, Gemini CLI or another harness, see [[AGENTS]].
 
 ### When Searching for Context
 Look for relevant notes in:

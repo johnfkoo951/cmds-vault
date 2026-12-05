@@ -7,7 +7,7 @@ description: "Operational standards guide for the CMDS vault. Defines the 7 requ
 author:
   - "[[구요한]]"
 date created: 2025-09-15T23:39
-date modified: 2026-10-31
+date modified: 2026-12-05
 tags:
   - CMDS
   - system
@@ -25,9 +25,10 @@ optional-for:
 token-estimate: 4800
 links: []
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.7"
+version: "2.8"
 status: completed
 changelog:
+  - "2.8 (2026-12-05): cmds-vault v1.4.0 — stale in-body version line removed (frontmatter version is the only one), command field table uses wikiVaultRelated for links from this vault to a satellite page (mainVaultRelated is the reverse direction), command definition location stated as canonical in 94. Agent Settings, banner date."
   - "2.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "2.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "2.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -37,9 +38,7 @@ changelog:
   - "2.1 (2026-03-15): 폴더 구조 현행화, 새 type 추가"
 ---
 
-> **🔄 Last Updated: 2026-05-30** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
->
-> 📌 **Version 2.4** — Properties 표준화 + frontmatter sync from mothership v4.8.0
+> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # CMDS Guide
 
@@ -121,7 +120,7 @@ CMDS Process 슬래시 커맨드 (`/connect`, `/merge`, `/develop`, `/share`, `/
 | `sourceInbox: []` | `/connect` | Theme stub 이 어느 inbox 파일에서 캡처됐는지 배열로 기록 |
 | `mergePurpose: ""` | `/merge` | 합성 목적 (한 줄 맥락). 다운스트림 `/share` 의 format 자동 추천에 사용 |
 | `sourceNotes: []` | `/merge` | 합성에 쓰인 후보 노트들의 wikilink 배열 (N→1 traceability) |
-| `mainVaultRelated: []` | `/merge`, `/query` | 위성 볼트 페이지 참조 (text ref 형식: `"→ Other Vault: {page name}"`) |
+| `wikiVaultRelated: []` | `/merge`, `/query` | 위성 볼트 페이지 참조 (advanced-uri 마크다운 링크 배열, 형식은 `.claude/rules/wikilink-rules.md` 의 Cross-Vault 절). 위성 볼트에서 이 볼트를 가리키는 역방향 필드는 `mainVaultRelated` |
 | `developSources: []` | `/develop` | artifact 가 참조한 method/data/specialty 노트들 |
 | `shareSourceNotes: []` | `/share` | 산출물이 어느 합성 노트에서 나왔는지 |
 | `shareFormat: ""` | `/share` | newsletter / slides / video / social / article / proposal 등 |
@@ -157,7 +156,7 @@ related:
 ---
 ```
 
-> **구현 위치**: 커맨드 정의는 `.claude/commands/` 또는 `90. Settings/94. Agent Settings/claude/commands/`. 전체 커맨드 사용법은 [[CLAUDE]] "CMDS Process Command Suite" 섹션 참조.
+> **구현 위치**: 커맨드 정의의 정본은 `90. Settings/94. Agent Settings/claude/commands/` 이고 `.claude/commands` 는 이 폴더를 가리키는 symlink 다. 전체 커맨드 사용법은 [[CLAUDE]] "CMDS Process Command Suite" 섹션, 다른 에이전트에서 부르는 법은 [[AGENTS]] 참조.
 
 ### 표준 Type 목록
 
@@ -316,6 +315,7 @@ related:
 ├── 05. Canvas/                 # Canvas 노트
 ├── 06. Automation/             # 자동화
 ├── 07. App Sync/               # 외부 앱 연동
+├── 08. Capture/                # 캡처 착륙 폴더
 ├── 08. Transcripts/            # Raw 전사본 착륙 레인 (08-1. Plaud, 08-2. STT, 08-3. Manual) — 처리 후 40. Docs 아카이브
 └── 09. Legacy/                 # 레거시 컨텐츠
 
@@ -330,7 +330,8 @@ related:
 90. Settings/                   # 시스템 설정 및 관리
 ├── 91. Skills/                 # Skills (gobi-cli, gobi-onboarding 등)
 ├── 92. Prompts/                # Prompt assets (CBH 등)
-└── 94. Agent Settings/         # AI 에이전트 설정 (claude/{commands,rules,skills,agents})
+├── 93. Gobi Settings/          # Gobi 연동 (Bases, Chats, Logs, Tasks)
+└── 94. Agent Settings/         # AI 에이전트 설정 (claude/{agents,commands,rules,skills}, agents/skills, local-files, setup-agent-links 스크립트)
 ```
 
 ## Properties Template Examples

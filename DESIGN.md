@@ -8,7 +8,7 @@ description: "Visual language specification for all CMDSPACE artifacts. Defines 
 author:
   - "[[구요한]]"
 date created: 2026-05-22T18:47
-date modified: 2026-10-31
+date modified: 2026-12-05
 tags:
   - CMDS
   - system
@@ -17,7 +17,7 @@ tags:
   - visual-language
 audience: All LLM coding agents producing visual artifacts
 scope: visual-language
-precedence: 9
+precedence: 6
 memory-type: feedback
 required-for:
   - web-generation
@@ -31,41 +31,35 @@ optional-for:
 token-estimate: 4200
 CMDS: "[[📚 731 Digital Art and Design]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "1.4"
+version: "1.5"
 status: completed
 changelog:
+  - "1.5 (2026-12-05): cmds-vault v1.4.0 — header aligned with the starter kit: Upstream reference banner, related system files reduced to the 6 files this kit ships (precedence 6 for this file), links to ANTIGRAVITY.md removed (the kit does not ship that file), 97. Templates. Visual spec body unchanged."
   - "1.4 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "1.3 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "1.2 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
   - "1.0 (2026-05-22): Initial version. 9th system file added to mothership. Sources — getdesign.md pattern (2026-04-23 capture), v4.3 design standards (cmdspace-web-builder skill), Anti-AI-Slop guidelines (Claude Design system prompt captured 2026-05-04), 87-skill catalog mapped to visual surfaces. Triggered by /query — CMDSPACE 버전의 design.md 만들어줘 (2026-05-22)."
   - "1.1 (2026-05-30): Went public as 6th deployed file (v4.8.0); header de-staled; §9 follow-ups resolved; counts hedged."
 ---
-> **🔄 Last Updated: 2026-05-30** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/DESIGN_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work) (6th public file, deployed v4.8.0 2026-05-27)
+> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # DESIGN.md
 
-This file is the **visual language spec** for all CMDSPACE artifacts. It complements [[CLAUDE.md]] / [[AGENTS.md]] / [[ANTIGRAVITY.md]] (which govern *technical* conventions) by governing *visual* conventions: brand constants, anti-AI-slop rules, template catalog, and how the vault's 80+ skills map to visual surfaces (web · PDF · slides · image · video · diagram).
+This file is the **visual language spec** for all CMDSPACE artifacts. It complements [[CLAUDE.md]] / [[AGENTS.md]] (which govern *technical* conventions) by governing *visual* conventions: brand constants, anti-AI-slop rules, template catalog, and how the vault's 80+ skills map to visual surfaces (web · PDF · slides · image · video · diagram).
 
-> **📌 Related System Files (9 System Files)** — `precedence` 순서대로 로드, audience 별 그룹
+> **📌 Related System Files (6 Core Files)** — `precedence` 순서. 이 파일은 시각 산출물을 만들기 전에 읽는다
 >
-> **🤖 LLM Coding Agents** (always-loaded technical context):
-> - @CLAUDE.md → [[CLAUDE.md]] — Claude Code specific (precedence: 1)
-> - @AGENTS.md → [[AGENTS.md]] — Codex / Cursor / Windsurf 등 (precedence: 2)
->
-> **🧪 Vendor-Specific Agent**:
-> - @ANTIGRAVITY.md → [[ANTIGRAVITY.md]] — Google Gemini / Antigravity IDE (precedence: 3)
+> **🤖 LLM Coding Agents** (technical conventions):
+> - [[CLAUDE.md]] — Claude Code specific (precedence: 1)
+> - [[AGENTS.md]] — Codex / Antigravity / Gemini CLI / Cursor 등 다른 에이전트 (precedence: 2)
 >
 > **📚 Context & Standards** (referenced by all agents):
-> - @CMDS.md → [[CMDS.md]] — System philosophy & user context (precedence: 4)
-> - @🏛 CMDS Guide → [[🏛 CMDS Guide]] — Standards & templates (precedence: 5)
-> - @🏛 CMDS Head Quarter → [[🏛 CMDS Head Quarter]] — Navigation hub (precedence: 6)
+> - [[CMDS.md]] — System philosophy & user context (precedence: 3)
+> - [[🏛 CMDS Guide]] — Standards & templates (precedence: 4)
+> - [[🏛 CMDS Head Quarter]] — Navigation hub (precedence: 5)
 >
-> **🧠 Gobi Persona System** (Gobi 앱 entry point):
-> - @BRAIN.md → [[BRAIN.md]] — 구요한 brain profile (precedence: 7)
-> - @BRAIN_PROMPT.md → [[BRAIN_PROMPT.md]] — Agent Rules of Engagement (precedence: 8)
->
-> **🎨 Visual Language** (always-loaded when producing visual artifacts):
-> - @DESIGN.md → [[DESIGN.md]] — This file — visual spec (precedence: 9)
+> **🎨 Visual Language** (read before producing a visual artifact):
+> - [[DESIGN.md]] — This file — visual spec (precedence: 6)
 
 ---
 
@@ -75,10 +69,10 @@ This file is the **visual language spec** for all CMDSPACE artifacts. It complem
 
 **Lineage**:
 
-- `getdesign.md` 패턴 ([[AI 코딩 에이전트용 DESIGN.md 패턴]], 2026-04-23 capture)
+- `getdesign.md` 패턴 (AI 코딩 에이전트용 DESIGN.md 패턴, 2026-04-23 capture)
 - `v4.3 design standards` (cmdspace-web-builder skill, 2026-Q1~)
-- `Anti-AI-Slop` negative-list (→ LLM Wiki: [[Anti-AI-Slop Design Guidelines]], 2026-05-04)
-- `张汉东 의 DESIGN.md → spec → plan` 공학적 파이프라인 (→ LLM Wiki: [[张汉东]], 조명용)
+- `Anti-AI-Slop` negative-list (→ LLM Wiki: Anti-AI-Slop Design Guidelines, 2026-05-04)
+- `张汉东 의 DESIGN.md → spec → plan` 공학적 파이프라인 (→ LLM Wiki: 张汉东, 조명용)
 
 ---
 
@@ -87,7 +81,7 @@ This file is the **visual language spec** for all CMDSPACE artifacts. It complem
 | 항목 | 내용 |
 |------|------|
 | **Audience** | CMDSPACE 의 시각 산출물을 만드는 모든 LLM 에이전트 — Claude Code, Codex, Antigravity, Gobi |
-| **Triggers (자동 로드)** | 사용자가 "사이트 만들어줘", "PDF 만들어줘", "슬라이드 짜줘", "이미지 그려줘", "영상 만들어줘", "다이어그램 그려줘" 류 요청 시 |
+| **Triggers (이 파일을 읽는 때)** | 사용자가 "사이트 만들어줘", "PDF 만들어줘", "슬라이드 짜줘", "이미지 그려줘", "영상 만들어줘", "다이어그램 그려줘" 류 요청 시 |
 | **Scope IN** | 웹·PDF·슬라이드·이미지·영상·다이어그램·Canvas·SNS 시각 톤·뉴스레터 |
 | **Scope OUT** | 코드 로직, 데이터 분석, 텍스트 전용 답변 (이때는 CLAUDE.md 등 기술 system file 만으로 충분) |
 
@@ -213,7 +207,7 @@ This file is the **visual language spec** for all CMDSPACE artifacts. It complem
 
 | Surface | 1차 스킬 | 보조 스킬 | 참고 |
 |---------|----------|---------|------|
-| 브로셔·일반 문서 | `md-to-pdf` | — | report 테마 H2 수동 번호 제거 룰 [^pdf] |
+| 브로셔·일반 문서 | `md-to-pdf` | — | report 테마 H2 수동 번호 제거 룰 |
 | 이력서 (도장 포함) | `resume-update` | `md-to-pdf` | 효력 문서 only 도장 |
 | NotebookLM 워터마크 제거 | `notebooklm-logo-remover` | — | post-processing |
 
@@ -295,15 +289,13 @@ This file is the **visual language spec** for all CMDSPACE artifacts. It complem
 
 CMDSPACE 운영에서 반복 발생한 실수 — *DESIGN.md v1.0 시점의 기억* 정리.
 
-- ❌ **이모지 prefix 오용** — 🏛/📖/📚/🏷 는 vault navigation hub 전용. 일반 가이드·프로젝트 문서에 붙이면 wikilink 자동 placeholder 생성 사고 (2026-05-03 windlight 가이드 위반 사례) [^emoji]
-- ❌ **PDF report 테마 H2 수동 번호** — TOC 자동 번호와 중복. report 테마에서 본문 H2 의 수동 번호 제거 (2026-05-11 SGI 교육 사고) [^pdf]
-- ❌ **정보 전달 문서에 도장** — 도장은 *효력 문서* (견적·계약·제안서) 에만. 커리큘럼·안내문·회의록은 텍스트 서명만 [^pdf]
-- ❌ **차의과대 수업 문서 PDF 자동 변환** — master MD 만 만들고 끝. PDF 는 명시 요청 시에만
+- ❌ **이모지 prefix 오용** — 🏛/📖/📚/🏷 는 vault navigation hub 전용. 일반 가이드·프로젝트 문서에 붙이면 wikilink 자동 placeholder 생성 사고 (실제 위반 사례에서 나온 규칙)
+- ❌ **PDF report 테마 H2 수동 번호** — TOC 자동 번호와 중복. report 테마에서 본문 H2 의 수동 번호 제거 (실제 교육 자료 사고에서 나온 규칙)
+- ❌ **정보 전달 문서에 도장** — 도장은 *효력 문서* (견적·계약·제안서) 에만. 커리큘럼·안내문·회의록은 텍스트 서명만
+- ❌ **수업 문서 PDF 자동 변환** — master MD 만 만들고 끝. PDF 는 명시 요청 시에만
 - ❌ **SNS 카피에 마크다운 기호 노출** — LinkedIn/Threads/X/카톡은 마크다운 렌더 X. `**볼드**`, `*이탤릭*`, 백틱이 그대로 노출됨. 카피 블록 내부는 plain text + 이모지·하이픈·공백으로 강조
 - ❌ **영상 프로젝트 node_modules 를 vault 안에** — `{home}/DEV/video-projects/` 사용, vault 에는 tracking MD 만 [^video]
 
-[^pdf]: 메모리 [pdf-protocol](`~/.claude/projects/.../memory/pdf-protocol.md`) 참조
-[^emoji]: 메모리 [feedback_emoji_prefix_reserved](`~/.claude/projects/.../memory/feedback_emoji_prefix_reserved.md`) 참조
 [^video]: `.claude/rules/video-project-workflow.md` 참조
 
 ---
@@ -350,13 +342,15 @@ CMDSPACE 운영에서 반복 발생한 실수 — *DESIGN.md v1.0 시점의 기�
 
 ### 8.1 Vault 내부
 
-- [[AI 코딩 에이전트용 DESIGN.md 패턴]] — getdesign.md 패턴 capture
-- [[CLAUDE.md]] · [[AGENTS.md]] · [[ANTIGRAVITY.md]] — 기존 audience-specific system files
+- AI 코딩 에이전트용 DESIGN.md 패턴 — getdesign.md 패턴 capture (upstream 볼트의 노트. 이 스타터에는 없다)
+- [[CLAUDE.md]] · [[AGENTS.md]] — 기존 audience-specific system files
 - [[CMDS.md]] · [[🏛 CMDS Guide]] · [[🏛 CMDS Head Quarter]] — context & standards
-- `90. Settings/91. Templates/` — 기존 template 모음
+- `90. Settings/97. Templates/` — template 모음 (이 스타터에는 들어 있지 않다. 필요하면 만든다)
 - `30. Permanent Notes/39. Guideline/Design, Colors and Graphics.md` — *legacy (2022) (archived/deprecated)*, 본 DESIGN.md 가 대체
 
 ### 8.2 LLM Wiki (satellite)
+
+> upstream(구요한 메인 볼트)의 위성 볼트로 가는 링크다. 이 스타터에서는 열리지 않는다.
 
 - [Anti-AI-Slop Design Guidelines](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F21.%20Concepts%2FAnti-AI-Slop%20Design%20Guidelines) — negative-list 패턴
 - [Claude Design](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F22.%20Entities%2FClaude%20Design) — Anthropic 의 대화형 디자인 도구
@@ -373,6 +367,8 @@ CMDSPACE 운영에서 반복 발생한 실수 — *DESIGN.md v1.0 시점의 기�
 
 ## 9. Post-Restructure Status (v4.8.0 / v4.9.0)
 
+> 이 절은 upstream(구요한 메인 볼트)의 정리 기록이다. 버전 번호와 "9 system files", "precedence 9" 는 upstream 기준이다. 이 스타터 킷에는 시스템 파일 6개(precedence 1~6, 이 파일은 6)가 들어 있다.
+
 v4.8.0 (2026-05-27)으로 mothership 이 *8 → 9 system files* 가 되었고, 아래 정합성 작업이 완료됨:
 
 - [x] **CLAUDE.md / AGENTS.md / ANTIGRAVITY.md / CMDS.md** 의 "📌 Related System Files" 표를 8개 → 9개로 갱신 (DESIGN.md = precedence 9 추가)
@@ -386,6 +382,6 @@ v4.8.0 (2026-05-27)으로 mothership 이 *8 → 9 system files* 가 되었고, �
 
 ---
 
-**For technical conventions**: see [[CLAUDE.md]] / [[AGENTS.md]] / [[ANTIGRAVITY.md]].
+**For technical conventions**: see [[CLAUDE.md]] / [[AGENTS.md]].
 **For system philosophy**: see [[CMDS.md]].
 **For navigation**: see [[🏛 CMDS Head Quarter]].
