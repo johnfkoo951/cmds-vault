@@ -15,7 +15,7 @@ type: note
 aliases:
   - Example Alias
 author:
-  - "[[구요한]]"
+  - "[[Me]]"
 tags:
   - AI
   - knowledge-management

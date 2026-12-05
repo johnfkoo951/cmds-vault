@@ -15,7 +15,7 @@
 1. **프로젝트 코드 위치**: 볼트 외부의 별도 디렉토리에 생성 (예: `~/DEV/video-projects/<descriptive-name>/`)
 	- 폴더명: 영문, 케밥 케이스, 날짜 프리픽스 없음 (예: `welcome-video`, `product-intro`)
 	- 이곳에 `package.json`, `src/`, `public/`, `out/`, `node_modules/` 모두 위치
-2. **볼트 내 추적 MD 위치**: `00. Inbox/03. AI Agent/03-1. Claude Code/YYYY-MM-DD-<descriptive-name>.md` (다중 머신이면 환경 서브폴더에 맞춰 조정)
+2. **볼트 내 추적 MD 위치**: `00. Inbox/03. AI Agent/{current agent lane}/YYYY-MM-DD-<descriptive-name>.md` (레인 폴더 이름은 `file-creation-rules.md` 의 표를 따른다)
 	- 기획, 나레이션 초안, 진행 로그, 결정사항, 이슈, 컨텍스트만 담는다
 	- 상단에 **DEV 절대경로** 명시 필수
 3. **인덱스 업데이트**: `[[🏷 Video Projects]]` 인덱스 노트가 있다면 새 항목 추가
@@ -23,7 +23,7 @@
 
 ### 볼트 내 추적 MD 필수 섹션
 
-```markdown
+````markdown
 ## 📍 Project Location
 - **DEV path**: `<absolute-path-outside-vault>/<name>/`
 - **Stack**: Remotion X.Y.Z, React N
@@ -50,20 +50,23 @@ npm run build
 
 ## 📝 History
 - YYYY-MM-DD: 무엇을 했는지
-```
+````
 
 ### Frontmatter 필수
 
 ```yaml
 ---
 type: note
-aliases: [Project Name]
+aliases:
+  - Project Name
 description: "Tracking note for the <project>. Project source lives at <absolute-path>/<name>/. Reference when working on the video build or render pipeline."
 author:
   - "[[Me]]"
 date created: YYYY-MM-DD
 date modified: YYYY-MM-DD
-tags: [video, remotion]
+tags:
+  - video
+  - remotion
 CMDS: "[[📚 630 Development]]"
 status: inProgress
 ---
@@ -94,5 +97,5 @@ status: inProgress
 
 ## Exception
 
-- **단일 MP4 파일** (렌더 결과만)은 볼트의 `80. References/81. Attachment/` 또는 관련 노트 폴더에 두어도 무방
+- **단일 MP4 파일** (렌더 결과만)은 볼트의 관련 노트 폴더(첨부 폴더를 따로 쓰면 그 폴더)에 두어도 무방
 - **짧은 셸 스크립트 + 소량 텍스트**로 끝나는 경량 영상 작업은 볼트 inbox 유지 가능
