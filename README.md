@@ -1,6 +1,6 @@
 ---
 template-version: "1.4.0"
-template-released: 2026-12-05
+template-released: 2026-12-12
 template-source: https://github.com/johnfkoo951/cmds-vault
 template-author: "[[구요한]]"
 ---
@@ -11,7 +11,7 @@ template-author: "[[구요한]]"
 
 > Class-ready Obsidian vault running [CMDS conventions](https://system.cmdspace.work) with [Gobi Desktop](https://gobi.app) integration baked in. Clone, open in Obsidian, start writing.
 
-> **Template version**: `1.4.0` (released 2026-12-05). To check what version you're running: `cat VERSION` or read `template-version` in this README's frontmatter. Upstream changes are tracked in [`CHANGELOG.md`](./CHANGELOG.md). Authoritative version source: git tags on this repo.
+> **Template version**: `1.4.0` (released 2026-12-12). To check what version you're running: `cat VERSION` or read `template-version` in this README's frontmatter. Upstream changes are tracked in [`CHANGELOG.md`](./CHANGELOG.md). Authoritative version source: git tags on this repo.
 
 ## What this is
 
@@ -55,7 +55,7 @@ The WELCOME doc is the canonical "first read." This README is just deployment.
 
 ### 4. Connect Gobi
 
-Install [Gobi Desktop](https://gobi.app) (or just the [CLI](https://github.com/gobi-ai/cli)), then run the four setup commands **in order**:
+Install [Gobi Desktop](https://gobi.app) (or just the [CLI](https://github.com/gobi-ai/gobi-cli)), then run the four setup commands **in order**:
 
 ```bash
 cd ~/Documents/cmds-vault

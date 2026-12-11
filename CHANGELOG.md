@@ -7,7 +7,7 @@ description: "Version history for the cmds-vault public starter kit. Tracks rele
 author:
   - "[[구요한]]"
 date created: 2026-04-28
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - changelog
@@ -20,7 +20,7 @@ All notable changes to the cmds-vault starter kit are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/).
 
-## [1.4.0] — 2026-12-05
+## [1.4.0] — 2026-12-12
 
 Minor release — the 8 CMDS operations can now be run from agents other than Claude Code, the rule set grows from 7 files to 9, and the setup scripts cover the new links and the Windows / ZIP path.
 
@@ -58,6 +58,7 @@ Minor release — the 8 CMDS operations can now be run from agents other than Cl
 - **`.obsidian/hotkeys.json`** — 6 Templater bindings pointed at template files this kit does not ship (one file name carried a person's name). Removed, 73 → 67 bindings.
 - **DESIGN.md** — links to notes that exist only in the author's vault are plain text now, and the anti-pattern list no longer names the author's clients or private memory files.
 - **Folder summaries** in 🏛 CMDS Guide, 🏛 CMDS Head Quarter and CMDS.md list `08. Capture` and `93. Gobi Settings`, which ship with the kit.
+- **Gobi CLI link** in README — `github.com/gobi-ai/cli` returns 404. The link now points to the public repository `github.com/gobi-ai/gobi-cli`.
 
 ### Why
 v1.3.0 exposed the commands only through `.claude/`, which only Claude Code reads. AGENTS.md named other agents as its audience, but its `@` import lines are Claude Code syntax, so the rule text did not reach them. This release keeps one spec per operation and adds a thin layer for each harness on top of it: routers in `.agents/skills`, a rule-file table and a tool-name table in AGENTS.md, and one settings file for Gemini CLI. On Windows, a ZIP extract leaves every link as a text file, so the setup script is the required first step there.

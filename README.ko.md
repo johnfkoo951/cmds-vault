@@ -9,7 +9,7 @@ template-author: "[[구요한]]"
 
 > [CMDS 컨벤션](https://system.cmdspace.work)으로 돌아가는 수업용 Obsidian 볼트입니다. [Gobi Desktop](https://gobi.app) 연동이 들어 있습니다. 클론해서 Obsidian 으로 열고 바로 쓰기 시작하면 됩니다.
 
-> **템플릿 버전**: `1.4.0` (2026-12-05 공개). 지금 쓰는 버전은 `cat VERSION` 또는 영어 [`README.md`](./README.md) frontmatter 의 `template-version` 으로 확인합니다. 변경 내역은 [`CHANGELOG.md`](./CHANGELOG.md)에 있습니다. 버전의 기준은 이 저장소의 git 태그입니다.
+> **템플릿 버전**: `1.4.0` (2026-12-12 공개). 지금 쓰는 버전은 `cat VERSION` 또는 영어 [`README.md`](./README.md) frontmatter 의 `template-version` 으로 확인합니다. 변경 내역은 [`CHANGELOG.md`](./CHANGELOG.md)에 있습니다. 버전의 기준은 이 저장소의 git 태그입니다.
 
 ## 이 볼트는 무엇인가
 
@@ -53,7 +53,7 @@ WELCOME 문서가 "처음 읽을 문서"의 정본입니다. 이 README 는 배�
 
 ### 4. Gobi 연결
 
-[Gobi Desktop](https://gobi.app)(또는 [CLI](https://github.com/gobi-ai/cli)만)을 설치하고 아래 네 명령을 **순서대로** 실행합니다.
+[Gobi Desktop](https://gobi.app)(또는 [CLI](https://github.com/gobi-ai/gobi-cli)만)을 설치하고 아래 네 명령을 **순서대로** 실행합니다.
 
 ```bash
 cd ~/Documents/cmds-vault
