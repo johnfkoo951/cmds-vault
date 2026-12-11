@@ -53,11 +53,13 @@ Minor release — the 8 CMDS operations can now be run from agents other than Cl
 - **`mermaid-rules.md`** — shape table corrected (`[/label\]` is a trapezoid).
 - **Stale counts** — README said 8 shared rules (there were 7, now 9), WELCOME listed 4 bundled skills (there are 15). The bundled `cmds-maintenance` skill still wrote "91 categories" into the Head Quarter (now 87), and `cmds-onboarding` scanned `91. Templates` (now `97. Templates`).
 - **Block link syntax** — `wikilink-rules.md` and AGENTS.md showed `[[Note Name^block-id]]`. The working form is `[[Note Name#^block-id]]`.
-- **CLAUDE.md import lines** — `@🏛 CMDS Guide` and `@🏛 CMDS Head Quarter` never loaded (no extension, a space in the name). They are plain links now, and the header says that only `CMDS.md` is imported. A new note tells Claude Code that the bundled skills in `90. Settings/91. Skills/` are not registered with the `Skill` tool and are run by reading their `SKILL.md`.
+- **CLAUDE.md import lines** — `@🏛 CMDS Guide` and `@🏛 CMDS Head Quarter` never loaded (no extension, a space in the name). They are plain links now. The `@AGENTS.md` import (and the self-import `@CLAUDE.md`) is removed as well, so Claude Code no longer loads AGENTS.md. If you added your own Claude Code instructions to AGENTS.md, move them to CLAUDE.md. The header says that only `CMDS.md` is imported. A new note tells Claude Code that the bundled skills in `90. Settings/91. Skills/` are not registered with the `Skill` tool and are run by reading their `SKILL.md`.
 - **Manual link commands** in `directory-structure.md` — `ln -s` followed an existing link and left a broken link inside the canonical folder, and the block misfired when `.claude/` did not exist. Now `ln -sfn` from the vault root. The block is also guarded: with a wrong path, or in a folder that is not the vault root, it does nothing. Before, a failed `cd` let the following lines act on the `.claude` and `.agents` folders of the current directory.
 - **`.obsidian/hotkeys.json`** — 6 Templater bindings pointed at template files this kit does not ship (one file name carried a person's name). Removed, 73 → 67 bindings.
 - **DESIGN.md** — links to notes that exist only in the author's vault are plain text now, and the anti-pattern list no longer names the author's clients or private memory files.
-- **Folder summaries** in 🏛 CMDS Guide, 🏛 CMDS Head Quarter and CMDS.md list `08. Capture` and `93. Gobi Settings`, which ship with the kit.
+- **Folder summaries** — 🏛 CMDS Guide and CMDS.md list `08. Capture` and `93. Gobi Settings`, which ship with the kit. 🏛 CMDS Head Quarter's `90. Settings/` line names Gobi Settings in place of Templates. The README structure tree shows 15 skills, the prompts with `Book/`, and `93. Gobi Settings`.
+- **Leftovers from the author's vault** — `connect.md` named a note that is not in this kit, `query.md` cited a private memory rule, `orchestrator.yaml` wrote to a machine-specific lane folder, and the bundled `cmds-llm-wiki` skill linked to a folder outside the vault. They now use kit paths or public links. The same skill's naming note says where its query file names differ from the wiki kit.
+- **System-file lists** — the attribution lists in CLAUDE.md, AGENTS.md, CMDS.md and WELCOME.md include DESIGN.md, and the v2 field list in CLAUDE.md includes `sourceInbox`.
 - **Gobi CLI link** in README — `github.com/gobi-ai/cli` returns 404. The link now points to the public repository `github.com/gobi-ai/gobi-cli`.
 
 ### Why
@@ -72,7 +74,7 @@ Pull or unzip the new version, then run the setup script once.
 Notes created by earlier `/merge` or `/query` runs may carry a text-form `mainVaultRelated`. New notes get `wikiVaultRelated`. Convert old entries when you next edit them. The format is in `wikilink-rules.md` §6.
 
 ### Also included since 1.3.0
-- **PR #18 (2026-10-31)** — frontmatter sync from mothership v4.13.0–v4.16.0. Frontmatter only; starter body unchanged. It was merged after v1.3.0 without a changelog entry.
+- **PR #18 (2026-10-31)** — frontmatter sync from mothership v4.12.0–v4.16.0 (two sync commits: v4.12.0, then v4.13.0–v4.16.0). Frontmatter only; starter body unchanged. It was merged after v1.3.0 without a changelog entry.
 
 ## [1.3.0] — 2026-10-10
 

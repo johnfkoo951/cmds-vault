@@ -23,7 +23,7 @@
 #   powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-agent-links.ps1"
 #   powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-agent-links.ps1" -Check
 # -Check changes nothing, reports how many problems there are, and exits 1 if any.
-# Works on Windows PowerShell 5.1 and PowerShell 7. Keep this file ASCII-only.
+# Written for Windows PowerShell 5.1 and PowerShell 7 (checked on 5.1 only). Keep this file ASCII-only.
 param([switch]$Check)
 $ErrorActionPreference = 'Stop'
 

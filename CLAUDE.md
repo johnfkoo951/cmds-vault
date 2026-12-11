@@ -7,7 +7,7 @@ description: "Claude Code specific technical implementation guide for the CMDS s
 author:
   - "[[구요한]]"
 date created: 2025-09-27T17:53
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -29,7 +29,7 @@ index: "[[🏛 CMDS Head Quarter]]"
 version: "3.8"
 status: completed
 changelog:
-  - "3.8 (2026-12-05): cmds-vault v1.4.0 — 6 core files (DESIGN row added, AGENTS.md no longer imported into Claude Code), pointer to AGENTS.md for other harnesses and a first-run check, canonical command location stated once (94. Agent Settings, .claude links), satellite path placeholder, 87 subcategories, 97. Templates, heredoc fix, wikiVaultRelated."
+  - "3.8 (2026-12-12): cmds-vault v1.4.0 — 6 core files (DESIGN row added, AGENTS.md no longer imported into Claude Code), pointer to AGENTS.md for other harnesses and a first-run check, canonical command location stated once (94. Agent Settings, .claude links), satellite path placeholder, 87 subcategories, 97. Templates, heredoc fix, wikiVaultRelated, sourceInbox listed with the v2 fields, DESIGN added to the system-file attribution list."
   - "3.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "3.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "3.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -40,7 +40,7 @@ changelog:
   - "3.0 (2026-04-01): @include 기반 공통 규칙 분리, 9개 아키텍처 패턴 적용"
 ---
 
-> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
+> **🔄 Last Updated: 2026-12-12** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # CLAUDE.md
 
@@ -112,7 +112,7 @@ This is a **CMDS-conventions starter vault** for personal knowledge work. It imp
 The CMDS conventions originate from 구요한 (Yohan Koo)'s 10,000+ note vault — see canonical reference at [system.cmdspace.work](https://system.cmdspace.work). This starter is the class-friendly graft of those conventions plus optional Gobi Desktop integration.
 
 > **Personal context (two distinct authorship identities)**:
-> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution. **Do not change.**
+> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/DESIGN/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution. **Do not change.**
 > - **User-created notes** (BRAIN.md, daily/permanent/literature notes, captures, your templates): `author: [[Me]]` is a placeholder. Run the WELCOME ritual ([[WELCOME]]) once to batch-replace `[[Me]]` with your name in **user-scope only**. The cmds-onboarding skill automates this with the same scope.
 
 ## 💻 Working Environments
@@ -277,7 +277,7 @@ inbox 항목 빠르게 분류·등록
 - **Automation density per command**: `/connect` auto-pilots with minimal user input; `/merge` deliberately preserves multi-dialog because synthesis involves information loss; `/develop` and `/share` ask only at the type/format decision; `/lint` and `/status` are zero-dialog.
 - **`AskUserQuestion` everywhere**: stage commands use the MCP tool with multiSelect where applicable, max 4 options per question. Always include a "(Recommended)" first option based on context.
 - **CMDS categorization is metadata, not folders**: there is no `100/`, `200/`, etc. physical folder. Notes live in the existing folder structure (`30. Permanent Notes/`, `60. Collections/`, etc.) and are categorized via `CMDS:` and `index:` frontmatter.
-- **All commands honor pre-flight rules**: `frontmatter-standard.md`, `wikilink-rules.md`, `indentation-rules.md`, `file-creation-rules.md`. New v2 fields introduced: `mergePurpose`, `sourceNotes`, `wikiVaultRelated`, `developSources`, `shareSourceNotes`, `shareFormat`, `sharePurpose`, `queryOrigin`, `querySources`.
+- **All commands honor pre-flight rules**: `frontmatter-standard.md`, `wikilink-rules.md`, `indentation-rules.md`, `file-creation-rules.md`. New v2 fields introduced: `mergePurpose`, `sourceNotes`, `wikiVaultRelated`, `developSources`, `shareSourceNotes`, `shareFormat`, `sharePurpose`, `queryOrigin`, `querySources`, `sourceInbox`.
 
 ### Typical Session Patterns
 

@@ -28,7 +28,7 @@ Decide which collections to query based on the question:
 | Question type | Collections | Reason |
 |---------------|------------|--------|
 | Mothership-only (자신의 글, 회의록, 강의 등) | mothership notes via Grep + qmd if mothership-indexed | personal context |
-| LLM Wiki concepts (LLM, RAG, agents 등) | qmd `wiki` collection | per existing memory rule |
+| LLM Wiki concepts (LLM, RAG, agents 등) | qmd `wiki` collection | compiled concept pages live in the satellite |
 | Mixed (자신의 적용 + 이론적 배경) | both | union |
 
 If unclear, default to both.
@@ -192,7 +192,7 @@ Next suggestion:
 
 - ❌ **Creating a `30. Queries/` or similar dedicated folder** — explicitly against user policy. Every query result classifies into existing CMDS structure.
 - ❌ **Saving every answer** — fact lookups and casual questions don't deserve a note. Apply Wiki-worthiness judgment.
-- ❌ **Skipping LLM Wiki when topic warrants it** — per memory rule, LLM/agent/KM topics should hit qmd `wiki` collection by default.
+- ❌ **Skipping LLM Wiki when topic warrants it** — when a satellite wiki vault is registered, LLM/agent/KM topics should hit its qmd collection (`wiki` in the examples) by default.
 - ❌ **Fake citations** — only list `querySources` for notes actually read in Step 3.
 - ❌ **Korean question sentences in `lex`** — particles and endings are ANDed and the search returns almost nothing. Put content-word keywords in `lex`.
 

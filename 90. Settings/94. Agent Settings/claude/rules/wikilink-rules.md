@@ -68,7 +68,7 @@
 
 - `[[wikilink]]` = Obsidian 의 *navigation hyperlink* (사람이 클릭해서 이동). 에이전트도 보지만 자동 로드는 되지 않는다.
 - `@path/to/file.md` = Claude Code 의 *context import* (파일 본문이 컨텍스트에 자동 삽입). 사람에겐 plain text 다.
-- **이 킷의 `@` import 줄은 `CLAUDE.md` 에만 있고, 그 파일은 Claude Code 만 읽는다.** Antigravity 는 Claude 식 `@path` 를 인라인하지 않는다. Gemini CLI 는 자기 컨텍스트 파일 안의 `@./file.md` import 를 지원하지만 `CLAUDE.md` 는 읽지 않는다. 그래서 다른 하네스에서는 해당 파일을 직접 읽는다 ([[AGENTS]] 의 "Rule files — read before you write").
+- **이 킷의 `@` import 줄은 `CLAUDE.md` 에만 있고, 그 파일은 Claude Code 만 읽는다.** Antigravity 는 Claude 식 `@path` 를 인라인하지 않는다. Gemini CLI 도 `CLAUDE.md` 는 읽지 않는다 (기본은 `GEMINI.md` 이고, 이 킷은 `.gemini/settings.json` 으로 `AGENTS.md` 를 읽게 한다). 그래서 다른 하네스에서는 해당 파일을 직접 읽는다 ([[AGENTS]] 의 "Rule files — read before you write").
 
 ### When to Use
 

@@ -101,7 +101,7 @@ The 8 operations (connect, merge, develop, share, inbox, lint, query, status) ar
 | Agent | What it reads on its own | How to run an operation | What to do once |
 |-------|--------------------------|-------------------------|-----------------|
 | **Claude Code** | `CLAUDE.md`, the 9 rules in `.claude/rules/`, the 8 commands in `.claude/commands/`. It does not read `AGENTS.md` when `CLAUDE.md` exists, and it does not read `.agents/skills`. | `/connect` | Nothing after a `git clone` on macOS / Linux. |
-| **Codex** | `AGENTS.md` and the skills in `.agents/skills/`. Codex reads only the first 32 KiB of `AGENTS.md` by default. This kit keeps the file under 20,000 bytes. | `$connect`, or plain language. Codex has no user-defined `/` commands, and `/status` there is its built-in session status. | Nothing extra. Codex asks whether to trust the folder the first time you open it. The skills are found either way, and the kit ships no `.codex/` config. |
+| **Codex** | `AGENTS.md` and the skills in `.agents/skills/`. Codex reads only the first 32 KiB of `AGENTS.md` by default. This kit keeps the file under 20,000 bytes. | `$connect`, or plain language. The operations are skills: the kit ships no Codex slash commands, and `/status` there is Codex's built-in session status, so use `$status` for the vault snapshot. | Nothing extra. Codex asks whether to trust the folder the first time you open it. The skills are found either way, and the kit ships no `.codex/` config. |
 | **Antigravity** (IDE, `agy` CLI) | The root `AGENTS.md`, up to 24,000 bytes per file, and the skills in `.agents/skills/`. Claude-style `@path` imports do not work there, so `AGENTS.md` lists the rule files to read. | `/connect`, or plain language | Nothing. |
 | **Gemini CLI** | Only `GEMINI.md` by default. The shipped `.gemini/settings.json` adds `AGENTS.md` to `context.fileName`. Skills in `.agents/skills/` are found after you trust the folder. | Plain language | Trust the folder. If `.gemini/settings.json` is missing, run the setup script. |
 | **Cursor, Windsurf, OpenCode, GitHub Copilot, Amp, goose** | The root `AGENTS.md` and `.agents/skills/`. | Through the discovered skill, or ask the agent to read the spec file and follow it. | Nothing. |
@@ -111,7 +111,7 @@ Things that hold for every row:
 - **ZIP download or Windows**: run the setup script first (see [Agent settings](#agent-settings-canonical-folder-and-links)). Until then `.claude/commands` and `.agents/skills` can be plain text files, and then no agent sees the commands or the skills.
 - **Tool names**: the specs are written with Claude Code tool names. `AGENTS.md` § Tool translation maps them to Codex, Antigravity and Gemini CLI.
 - **Rules**: only Claude Code loads the rule files automatically. `AGENTS.md` § Rule files tells other agents which file to read before they write.
-- **Fallback**: if your agent does not show the skills, ask it to read `90. Settings/94. Agent Settings/claude/commands/<op>.md` and follow it. That path stays valid even when the links are missing.
+- **Fallback**: `.agents/skills` is a symlink in this kit. Codex follows it (checked with Codex CLI 0.172). For Antigravity, Gemini CLI, Cursor and the other agents this was not checked. If your agent does not show the skills, ask it to read `90. Settings/94. Agent Settings/claude/commands/<op>.md` and follow it. That path stays valid even when the links are missing.
 
 ## Layout
 
@@ -136,11 +136,14 @@ cmds-vault/
 ├── 70. Outputs/                                      # Final deliverables
 ├── 80. References/                                   # Reference materials
 ├── 90. Settings/
-│   ├── 91. Skills/
+│   ├── 91. Skills/                                    # 15 bundled skills
 │   │   ├── gobi-cli/                                  # Gobi CLI skill (sync, space, brain, session)
-│   │   └── gobi-onboarding/                           # First-run setup walkthrough
+│   │   ├── gobi-onboarding/                           # First-run setup walkthrough
+│   │   └── … 13 more                                  # cmds-onboarding, cmds-maintenance, md-to-pdf, obsidian-mermaid, …
 │   ├── 92. Prompts/
-│   │   └── Create Brain Homepage (CBH).md             # Build a custom Brain page on demand
+│   │   ├── Create Brain Homepage (CBH).md             # Build a custom Brain page on demand
+│   │   └── … 6 more prompts and Book/                 # EIC, GDR, DRB, DDO, DBU, RVA · Book/ holds AAV, OTP, PTI, SNS
+│   ├── 93. Gobi Settings/                             # Bases, Chats, Logs, Tasks
 │   └── 94. Agent Settings/
 │       ├── claude/{agents,commands,rules,skills}/     # canonical Claude Code settings (.claude/* link here)
 │       ├── agents/skills/<op>/SKILL.md                # canonical skill routers (.agents/skills links here)
@@ -156,7 +159,7 @@ cmds-vault/
 
 Kept deliberately minimal for class use. The following are **not** copied from the upstream `ai4pkm-vault`:
 
-- The full ai4pkm prompt set (TIU, ARP, …). Only a small part ships here: `orchestrator.yaml` and the EIC, GDR, DRB, DDO, DBU, RVA and CBH prompts in `90. Settings/92. Prompts/`.
+- The full ai4pkm prompt set (TIU, ARP, …). Only a small part ships here: `orchestrator.yaml`, the EIC, GDR, DRB, DDO, DBU, RVA and CBH prompts in `90. Settings/92. Prompts/`, and four book prompts (AAV, OTP, PTI, SNS) in `90. Settings/92. Prompts/Book/`.
 - ai4pkm community workflows (GSA, CPU, CUP, ACQ, ANQ, CUS) — relevant only inside ai4pkm's Gobi space, not class
 - `gobi-migration` skill — legacy ai4pkm-vault migration tool, not needed for new student vaults
 
@@ -205,13 +208,13 @@ powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-
 - **Symlink first, junction as fallback.** The script tries a relative symbolic link, which needs Developer Mode (Settings → System → For developers) or an elevated shell. Without either it creates a directory junction. Claude Code reads commands through a junction normally (checked on Windows 11 with Claude Code 2.1.323).
 - **A junction stores an absolute path.** Run the script again after you move or rename the vault folder.
 - **Inside a git clone**, a folder link in place of a tracked link makes `git status` list that path as deleted. The script marks the link paths that git reports as changed `skip-worktree` and says so in one line. Undo with `git update-index --no-skip-worktree -- <path>`.
-- Cloning with `git clone -c core.symlinks=true ...` keeps the links.
+- Cloning with `git clone -c core.symlinks=true ...` keeps the links only when Windows lets git create symlinks (Developer Mode, or an elevated shell). Run the script with `-Check` afterwards to confirm.
 
 **Other cases.**
 
 - **Obsidian Sync across machines**: dot-folders do not travel, so a second machine receives the vault without `.claude/`, `.agents/` and `.gemini/`. Turn on **"Sync other file types"** first: the setup scripts (`.sh`, `.ps1`) and `local-files/gemini-settings.json` are not Markdown and do not travel without it. Then run the setup script there once, and re-run `chmod +x` on any `.sh` hooks you add (Sync drops the executable bit).
 - **Upgrading from v1.3.0**: pull or download the new release and run the setup script once. It adds `.agents/skills` and `.gemini/settings.json` if they are missing and leaves the existing `.claude/` links alone.
-- **Upgrading from v1.2.x**: the same script moves the files from your old `.claude/rules/` and `.claude/commands/` into the canonical folder and creates the links. Folders that differ from the canonical copy are kept as `*_backup-<timestamp>` for you to merge.
+- **Upgrading from v1.2.x**: the same script replaces your old `.claude/rules/` and `.claude/commands/` folders with links. The new release already ships the canonical copies, so an old folder that differs from them is kept as `*_backup-<timestamp>` for you to merge. Files are moved into the canonical folder only when that folder is still empty (for example your own `.claude/skills/`).
 
 ## Credits
 

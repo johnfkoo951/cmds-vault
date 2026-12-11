@@ -8,7 +8,7 @@ description: "First-read onboarding doc for the CMDS starter vault. Walks throug
 author:
   - "[[구요한]]"
 date created: 2026-04-28
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - onboarding
@@ -73,7 +73,7 @@ Before doing anything, skim the 6 system files. You don't need to memorize — j
 
 This starter vault has **two kinds of `author:` field**:
 
-1. **System file authorship** = `[[구요한]]` (the original CMDS author). This is **attribution** — it identifies who wrote the system files (CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, WELCOME.md, README.md), the slash commands, the rules, and the skills. **Do not change these.** When you publish or fork your vault, this attribution should remain `[[구요한]]` so the upstream lineage is preserved.
+1. **System file authorship** = `[[구요한]]` (the original CMDS author). This is **attribution** — it identifies who wrote the system files (CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, DESIGN.md, WELCOME.md, README.md), the slash commands, the rules, and the skills. **Do not change these.** When you publish or fork your vault, this attribution should remain `[[구요한]]` so the upstream lineage is preserved.
 
 2. **Your-note authorship** = `[[Me]]` placeholder, which the onboarding flow batch-replaces with `[[<Your Name>]]`. This appears in templates and example frontmatters that *you* will use when creating your own notes (daily notes, permanent notes, BRAIN.md, captures). **These should become your name.**
 
@@ -107,7 +107,7 @@ Open this vault folder in Claude Code (`cd <vault-path> && claude`). Then paste 
 > - `90. Settings/97. Templates/` (note templates you'll use, if you created the folder)
 >
 > EXCLUDE (these are system-file authorship — leave their author fields as `[[구요한]]`):
-> - vault root system files: CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, WELCOME.md, README.md
+> - vault root system files: CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, DESIGN.md, WELCOME.md, README.md
 > - `.claude/commands/`, `.claude/rules/`
 > - `90. Settings/94. Agent Settings/` (canonical agent settings — `.claude/commands/`, `.claude/rules/` and `.agents/skills/` are symlinks into it)
 > - `90. Settings/91. Skills/` (all 15 bundled skills, e.g. cmds-onboarding, gobi-onboarding, gobi-cli, daily-book-update)

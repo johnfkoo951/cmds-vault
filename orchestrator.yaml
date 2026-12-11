@@ -30,7 +30,7 @@ nodes:
     enabled: false
   - type: agent
     name: Daily Research Briefing (DRB)
-    output_path: 00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/
+    output_path: 00. Inbox/03. AI Agent/03-1. Claude Code/
     cron: 0 7 * * *
     enabled: false
   - type: agent

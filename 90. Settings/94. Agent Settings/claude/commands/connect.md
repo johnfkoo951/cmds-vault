@@ -32,7 +32,7 @@ Convert raw inbox items into structured Theme entries (`📖 100 Themes`). This 
 | **variable** | 측정·조작화 가능한 개념 | `"[[📚 103 Variables]]"` | `{variable name}.md` |
 | **terminology** | 용어·정의 | `"[[📚 104 Terminologies]]"` | `{term}.md` |
 
-All four Theme types share the same `index:` default: `"[[🏷 Research Notes]]"` (matches existing topic-note convention in the vault, e.g., `내재역량.md`). Use a more specific 🏷 (e.g., `🏷 Web Clips`, `🏷 References`) only if the content is clearly that kind of artifact.
+All four Theme types share the same `index:` default: `"[[🏷 Research Notes]]"`. Use a more specific 🏷 (e.g., `🏷 Web Clips`, `🏷 References`) only if the content is clearly that kind of artifact.
 
 ## Process (auto-pilot with minimal user intervention)
 

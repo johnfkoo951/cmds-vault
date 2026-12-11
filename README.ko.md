@@ -99,7 +99,7 @@ CBH 는 `app/home.html` 을 새로 만듭니다. 실행한 뒤 `BRAIN.md` frontm
 | 에이전트 | 스스로 읽는 것 | 작업을 부르는 법 | 처음 한 번 할 일 |
 |----------|----------------|------------------|------------------|
 | **Claude Code** | `CLAUDE.md`, `.claude/rules/` 의 규칙 9개, `.claude/commands/` 의 커맨드 8개. `CLAUDE.md` 가 있으면 `AGENTS.md` 는 읽지 않고, `.agents/skills` 도 읽지 않습니다. | `/connect` | macOS / Linux 에서 `git clone` 으로 받았다면 없습니다. |
-| **Codex** | `AGENTS.md` 와 `.agents/skills/` 의 스킬. Codex 는 기본으로 `AGENTS.md` 의 앞 32 KiB 까지만 읽습니다. 이 킷은 그 파일을 20,000바이트 아래로 유지합니다. | `$connect` 또는 자연어. Codex 에는 사용자 정의 `/` 커맨드가 없고, `/status` 는 Codex 내장 세션 상태입니다. | 따로 없습니다. Codex 가 폴더를 처음 열 때 신뢰 여부를 묻습니다. 스킬은 신뢰와 관계없이 발견되고, 킷에는 `.codex/` 설정이 없습니다. |
+| **Codex** | `AGENTS.md` 와 `.agents/skills/` 의 스킬. Codex 는 기본으로 `AGENTS.md` 의 앞 32 KiB 까지만 읽습니다. 이 킷은 그 파일을 20,000바이트 아래로 유지합니다. | `$connect` 또는 자연어. 작업은 스킬로 들어 있습니다. 킷에 Codex 용 슬래시 커맨드는 없고 `/status` 는 Codex 내장 세션 상태이므로, 볼트 현황은 `$status` 로 부릅니다. | 따로 없습니다. Codex 가 폴더를 처음 열 때 신뢰 여부를 묻습니다. 스킬은 신뢰와 관계없이 발견되고, 킷에는 `.codex/` 설정이 없습니다. |
 | **Antigravity** (IDE, `agy` CLI) | 루트 `AGENTS.md`(파일당 24,000바이트까지)와 `.agents/skills/` 의 스킬. Claude 식 `@path` import 가 동작하지 않아서 `AGENTS.md` 가 읽을 규칙 파일을 표로 알려 줍니다. | `/connect` 또는 자연어 | 없습니다. |
 | **Gemini CLI** | 기본으로는 `GEMINI.md` 만 읽습니다. 킷에 든 `.gemini/settings.json` 이 `context.fileName` 에 `AGENTS.md` 를 넣어 둡니다. `.agents/skills/` 의 스킬은 폴더를 신뢰한 뒤에 발견됩니다. | 자연어 | 폴더를 신뢰합니다. `.gemini/settings.json` 이 없으면 설정 스크립트를 돌립니다. |
 | **Cursor, Windsurf, OpenCode, GitHub Copilot, Amp, goose** | 루트 `AGENTS.md` 와 `.agents/skills/`. | 발견된 스킬로 부르거나, 명세 파일을 읽고 그대로 따르라고 요청합니다. | 없습니다. |
@@ -109,7 +109,7 @@ CBH 는 `app/home.html` 을 새로 만듭니다. 실행한 뒤 `BRAIN.md` frontm
 - **ZIP 으로 받았거나 Windows 인 경우**: 설정 스크립트를 먼저 돌립니다([에이전트 설정](#에이전트-설정-정본-폴더와-링크) 참고). 그 전에는 `.claude/commands` 와 `.agents/skills` 가 일반 텍스트 파일일 수 있고, 그러면 어떤 에이전트에도 커맨드와 스킬이 보이지 않습니다.
 - **도구 이름**: 명세는 Claude Code 도구 이름으로 쓰여 있습니다. `AGENTS.md` 의 Tool translation 절이 Codex, Antigravity, Gemini CLI 의 도구로 옮겨 줍니다.
 - **규칙**: 규칙 파일을 자동으로 읽는 것은 Claude Code 뿐입니다. 다른 에이전트는 `AGENTS.md` 의 Rule files 절에서 쓰기 전에 읽을 파일을 확인합니다.
-- **스킬이 안 보일 때**: 에이전트에게 `90. Settings/94. Agent Settings/claude/commands/<op>.md` 를 읽고 그대로 따르라고 하면 됩니다. 이 경로는 링크가 없어도 항상 유효합니다.
+- **스킬이 안 보일 때**: 이 킷의 `.agents/skills` 는 symlink 입니다. Codex 는 이 링크를 따라갑니다(Codex CLI 0.172 에서 확인). Antigravity, Gemini CLI, Cursor 등 다른 에이전트가 따라가는지는 확인하지 못했습니다. 스킬이 보이지 않으면 에이전트에게 `90. Settings/94. Agent Settings/claude/commands/<op>.md` 를 읽고 그대로 따르라고 하면 됩니다. 이 경로는 링크가 없어도 항상 유효합니다.
 
 ## 구성
 
@@ -134,11 +134,14 @@ cmds-vault/
 ├── 70. Outputs/                                      # 최종 산출물
 ├── 80. References/                                   # 참조 자료
 ├── 90. Settings/
-│   ├── 91. Skills/
+│   ├── 91. Skills/                                    # 번들 스킬 15개
 │   │   ├── gobi-cli/                                  # Gobi CLI 스킬 (sync, space, brain, session)
-│   │   └── gobi-onboarding/                           # 첫 실행 설정 안내
+│   │   ├── gobi-onboarding/                           # 첫 실행 설정 안내
+│   │   └── … 그 밖 13개                               # cmds-onboarding, cmds-maintenance, md-to-pdf, obsidian-mermaid 등
 │   ├── 92. Prompts/
-│   │   └── Create Brain Homepage (CBH).md             # 필요할 때 Brain 페이지를 만드는 프롬프트
+│   │   ├── Create Brain Homepage (CBH).md             # 필요할 때 Brain 페이지를 만드는 프롬프트
+│   │   └── … 프롬프트 6개와 Book/                     # EIC, GDR, DRB, DDO, DBU, RVA · Book/ 에 AAV, OTP, PTI, SNS
+│   ├── 93. Gobi Settings/                             # Bases, Chats, Logs, Tasks
 │   └── 94. Agent Settings/
 │       ├── claude/{agents,commands,rules,skills}/     # Claude Code 설정의 정본 (.claude/* 가 여기를 가리킴)
 │       ├── agents/skills/<op>/SKILL.md                # 스킬 라우터의 정본 (.agents/skills 가 여기를 가리킴)
@@ -154,7 +157,7 @@ cmds-vault/
 
 수업용으로 일부러 가볍게 유지했습니다. 상위 `ai4pkm-vault` 에서 다음은 **가져오지 않았습니다**.
 
-- ai4pkm 프롬프트 전체(TIU, ARP, …). 여기에는 일부만 들어 있습니다. `orchestrator.yaml` 과 `90. Settings/92. Prompts/` 의 EIC, GDR, DRB, DDO, DBU, RVA, CBH 프롬프트입니다.
+- ai4pkm 프롬프트 전체(TIU, ARP, …). 여기에는 일부만 들어 있습니다. `orchestrator.yaml`, `90. Settings/92. Prompts/` 의 EIC, GDR, DRB, DDO, DBU, RVA, CBH 프롬프트, 그리고 `90. Settings/92. Prompts/Book/` 의 책 프롬프트 4개(AAV, OTP, PTI, SNS)입니다.
 - ai4pkm 커뮤니티 워크플로(GSA, CPU, CUP, ACQ, ANQ, CUS). ai4pkm 의 Gobi space 안에서만 의미가 있고 수업과는 무관합니다.
 - `gobi-migration` 스킬. 기존 ai4pkm-vault 를 옮기는 도구라 새 수강생 볼트에는 필요 없습니다.
 
@@ -203,13 +206,13 @@ powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-
 - **symlink 를 먼저 시도하고, 안 되면 junction 을 씁니다.** 스크립트는 상대경로 symlink 를 먼저 시도합니다. 여기에는 개발자 모드(설정 → 시스템 → 개발자용)나 관리자 권한 셸이 필요합니다. 둘 다 없으면 디렉터리 junction 을 만듭니다. Claude Code 는 junction 폴더의 커맨드를 정상으로 읽습니다(Windows 11, Claude Code 2.1.323 에서 확인).
 - **junction 은 절대경로를 저장합니다.** 볼트 폴더를 옮기거나 이름을 바꾼 뒤에는 스크립트를 다시 돌립니다.
 - **git 클론 안에서는** 추적 중인 링크 자리에 폴더 링크가 들어가면 `git status` 가 그 경로를 삭제로 표시합니다. 스크립트는 git 이 바뀐 것으로 보는 링크 경로에 `skip-worktree` 를 걸고 한 줄로 알립니다. 되돌리려면 `git update-index --no-skip-worktree -- <path>` 를 씁니다.
-- `git clone -c core.symlinks=true ...` 로 클론하면 링크가 유지됩니다.
+- `git clone -c core.symlinks=true ...` 로 클론하면 링크가 유지됩니다. 단, Windows 가 git 에 symlink 생성을 허용할 때(개발자 모드 또는 관리자 권한 셸)에만 그렇습니다. 클론한 뒤 `-Check` 로 확인합니다.
 
 **그 밖의 경우.**
 
 - **여러 기기에서 Obsidian Sync 를 쓸 때**: 점폴더는 넘어가지 않으므로 두 번째 기기는 `.claude/`, `.agents/`, `.gemini/` 없이 볼트를 받습니다. 먼저 **"Sync other file types"** 를 켭니다. 설정 스크립트(`.sh`, `.ps1`)와 `local-files/gemini-settings.json` 은 Markdown 이 아니라서 이 설정 없이는 넘어오지 않습니다. 그다음 그 기기에서 설정 스크립트를 한 번 돌리고, `.sh` 훅을 추가했다면 `chmod +x` 를 다시 실행합니다(Sync 가 실행 권한을 떨어뜨립니다).
 - **v1.3.0 에서 올릴 때**: 새 릴리스를 pull 하거나 내려받고 설정 스크립트를 한 번 돌립니다. `.agents/skills` 와 `.gemini/settings.json` 이 없으면 추가하고, 기존 `.claude/` 링크는 건드리지 않습니다.
-- **v1.2.x 에서 올릴 때**: 같은 스크립트가 예전 `.claude/rules/` 와 `.claude/commands/` 의 파일을 정본 폴더로 옮기고 링크를 만듭니다. 정본과 내용이 다른 폴더는 `*_backup-<timestamp>` 로 남겨 두니 직접 합치면 됩니다.
+- **v1.2.x 에서 올릴 때**: 같은 스크립트가 예전 `.claude/rules/` 와 `.claude/commands/` 폴더를 링크로 바꿉니다. 새 릴리스에 정본이 이미 들어 있으므로, 정본과 내용이 다른 예전 폴더는 `*_backup-<timestamp>` 로 남겨 두니 직접 합치면 됩니다. 파일을 정본 폴더로 옮기는 것은 정본 폴더가 아직 비어 있을 때뿐입니다(예: 직접 만든 `.claude/skills/`).
 
 ## 크레딧
 

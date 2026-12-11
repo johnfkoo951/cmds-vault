@@ -7,7 +7,7 @@ description: "Technical guide for non-Claude AI coding agents (Gemini CLI, Codex
 author:
   - "[[구요한]]"
 date created: 2026-01-02T16:30
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -28,7 +28,7 @@ index: "[[🏛 CMDS Head Quarter]]"
 version: "2.8"
 status: completed
 changelog:
-  - "2.8 (2026-12-05): cmds-vault v1.4.0 — Harness sections added (rule-file table replacing the Claude-only @ imports, per-harness invocation of the 8 operations, tool translation, output lanes, first-run check). 6 core files, canonical command path, audience adds Antigravity and OpenCode."
+  - "2.8 (2026-12-12): cmds-vault v1.4.0 — Harness sections added (rule-file table replacing the Claude-only @ imports, per-harness invocation of the 8 operations, tool translation, output lanes, first-run check). 6 core files, canonical command path, audience adds Antigravity and OpenCode. DESIGN added to the system-file attribution list."
   - "2.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "2.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "2.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -39,7 +39,7 @@ changelog:
   - "2.0 (2026-04-01): @include 기반 공통 규칙 분리, 중복 60% 제거"
 ---
 
-> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
+> **🔄 Last Updated: 2026-12-12** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # AGENTS.md
 
@@ -64,7 +64,7 @@ This is a **CMDS-conventions starter vault** for personal knowledge work. It imp
 The CMDS conventions originate from 구요한 (Yohan Koo) — see canonical reference at [system.cmdspace.work](https://system.cmdspace.work). This starter is a class-friendly graft of those conventions plus optional Gobi Desktop integration.
 
 > **Author convention (two distinct identities)**:
-> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution to the original CMDS author. **Do not change.**
+> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/DESIGN/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution to the original CMDS author. **Do not change.**
 > - **User-created notes** (BRAIN.md, daily/permanent/literature notes, captures): `author: [[Me]]` is a placeholder. Run the WELCOME ritual ([[WELCOME]]) once to batch-replace `[[Me]]` with your actual name in **user-scope only**.
 
 ### Working Environments & Sync (선택)
@@ -88,7 +88,7 @@ The CMDS conventions originate from 구요한 (Yohan Koo) — see canonical refe
 
 ### Rule files — read before you write
 
-The rules live in 9 separate files. Claude Code loads them automatically. The `@path` import lines that load them are in `CLAUDE.md`, which only Claude Code reads, so in any other harness the rule text is **not** in your context. Before you create or edit a note, read the rule files that apply to the task.
+The rules live in 9 separate files. Claude Code loads every file in `.claude/rules/` by itself, and `CLAUDE.md`, which only Claude Code reads, also imports 7 of them with `@path` lines. In any other harness the rule text is **not** in your context. Before you create or edit a note, read the rule files that apply to the task.
 
 Canonical path: `90. Settings/94. Agent Settings/claude/rules/<file>.md` (`.claude/rules/` is a symlink to the same folder).
 
@@ -188,7 +188,7 @@ This vault has 8 operations aligned with the **CMDS Process** (Connect → Merge
 | Harness | How to run `connect` (the other 7 work the same way) |
 |---------|------------------------------------------------------|
 | Claude Code | `/connect`. Claude Code reads `CLAUDE.md` and `.claude/commands/`, not this file. |
-| Codex | `$connect`, or ask in plain language. Codex has no user-defined `/` commands, and `/status` there is Codex's built-in session status. |
+| Codex | `$connect`, or ask in plain language. The operations are skills: this kit ships no Codex slash commands, and `/status` in Codex is its built-in session status, so use `$status` for the vault snapshot. |
 | Antigravity | `/connect`, or plain language. Skills are discovered automatically. |
 | Gemini CLI | Plain language. Skills are discovered automatically once the folder is trusted, and `.gemini/settings.json` makes Gemini CLI read this file. |
 | Cursor, Windsurf, OpenCode, GitHub Copilot, Amp, goose | Skills are discovered from `.agents/skills`, or read the spec file directly. |
@@ -237,14 +237,14 @@ inbox 항목 빠르게 등록               → /connect
 
 ### Tool translation
 
-The specs are written with Claude Code tool names. Map them to your harness:
+The specs are written with Claude Code tool names. Map them to your harness. Only the Codex column was checked by running the tool. For the other two, go by the tool list your harness shows:
 
 | Spec says | Codex | Antigravity | Gemini CLI |
 |-----------|-------|-------------|------------|
-| `Read` | shell read (`rg`, `sed`) | `read_file` | `read_file` |
-| `Write` / `Edit` | `apply_patch` | `write_file` / `edit_file` | `write_file` / `replace` |
+| `Read` | shell read (`rg`, `sed`) | its file-read tool | `read_file` |
+| `Write` / `Edit` | `apply_patch` | its file-write and file-edit tools | `write_file` / `replace` |
 | `Bash` | shell | `run_command` | `run_shell_command` |
-| `Grep` / `Glob` | shell (`rg`) | `read_file`, or a shell search through `run_command` | `grep_search` / `glob` |
+| `Grep` / `Glob` | shell (`rg`) | its search tools, or a shell search through `run_command` | `grep_search` / `glob` |
 
 - **`AskUserQuestion`**: where your harness has no equivalent, ask one short plain-text question, and only when you are truly blocked.
 - **`Skill`**: where there is no Skill tool, read that skill's `SKILL.md` and follow it. Bundled skills are at `90. Settings/91. Skills/<name>/SKILL.md`.

@@ -1,6 +1,6 @@
 ---
 name: cmds-maintenance
-description: Periodic vault maintenance tasks for cmds-vault. Initial scope is HQ Focus Lens — insert/refresh a "currently active categories" lens at the top of 🏛 CMDS Head Quarter.md based on the operator's Current Focus Areas (CMDS.md) and actively-used CMDS subcategories (Permanent Notes frontmatter). Non-destructive — preserves the full 91-category navigation below the lens. Activate when user says "cmds maintenance", "HQ 개인화", "focus lens", "활성 카테고리 갱신", "refresh focus lens", or after a focus shift (new project, new domain, new long-form output).
+description: Periodic vault maintenance tasks for cmds-vault. Initial scope is HQ Focus Lens — insert/refresh a "currently active categories" lens at the top of 🏛 CMDS Head Quarter.md based on the operator's Current Focus Areas (CMDS.md) and actively-used CMDS subcategories (Permanent Notes frontmatter). Non-destructive — preserves the full 87-subcategory navigation below the lens. Activate when user says "cmds maintenance", "HQ 개인화", "focus lens", "활성 카테고리 갱신", "refresh focus lens", or after a focus shift (new project, new domain, new long-form output).
 metadata:
   version: "1.0"
   author: johnfkoo951

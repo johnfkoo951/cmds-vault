@@ -7,7 +7,7 @@ description: "Context and philosophy guide for all LLM assistants working with t
 author:
   - "[[구요한]]"
 date created: 2025-10-22T21:52
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -27,7 +27,7 @@ index: "[[🏛 CMDS Head Quarter]]"
 version: "2.8"
 status: completed
 changelog:
-  - "2.8 (2026-12-05): cmds-vault v1.4.0 — Head Quarter count corrected to 87 subcategories, agent settings and command source location stated as canonical in 94. Agent Settings (.claude and .agents are links), pointer to AGENTS.md for other harnesses, banner date."
+  - "2.8 (2026-12-12): cmds-vault v1.4.0 — Head Quarter count corrected to 87 subcategories, agent settings and command source location stated as canonical in 94. Agent Settings (.claude and .agents are links), pointer to AGENTS.md for other harnesses, banner date, DESIGN added to the system-file attribution list."
   - "2.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "2.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "2.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -38,7 +38,7 @@ changelog:
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, AI Tools 업데이트"
 ---
 
-> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
+> **🔄 Last Updated: 2026-12-12** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # CMDS.md
 
@@ -51,7 +51,7 @@ This file provides LLM assistants with essential context about the CMDS (커맨�
 > 2. **Vault operator** (이 볼트의 사용자): 시작 시점에는 *user-scope* 노트에 `[[Me]]` placeholder. WELCOME ritual 후 본인 정보로 채워짐. 시스템 파일 author는 `[[구요한]]` (upstream attribution, 변경 X).
 > 3. **9개 카테고리**: 100 Themes → 200 Literature → 300 Data → 400 Methods → 500 Products → 600 Specialties → 700 Creatives → 800 Outputs → 900 Divisions
 > 4. **Author 표기 (두 가지 정체)**:
->    - **시스템 파일** (CLAUDE/AGENTS/CMDS/Guide/HQ/WELCOME/README, 슬래시 커맨드, rules, skills): `author: [[구요한]]` (upstream attribution — 변경 X)
+>    - **시스템 파일** (CLAUDE/AGENTS/CMDS/Guide/HQ/DESIGN/WELCOME/README, 슬래시 커맨드, rules, skills): `author: [[구요한]]` (upstream attribution — 변경 X)
 >    - **사용자 작성 노트** (BRAIN.md, daily notes, permanent notes, 캡처): `author: [[Me]]` placeholder → WELCOME ritual로 본인 이름으로 치환
 > 5. **기술 규칙**: [[CLAUDE]] (precedence 1) 또는 [[AGENTS]] (precedence 2) 참조
 
