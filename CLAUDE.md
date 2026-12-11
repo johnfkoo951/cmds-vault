@@ -7,7 +7,7 @@ description: "Claude Code specific technical implementation guide for the CMDS s
 author:
   - "[[구요한]]"
 date created: 2025-09-27T17:53
-date modified: 2026-10-31
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -26,9 +26,10 @@ optional-for:
 token-estimate: 5800
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "3.7"
+version: "3.8"
 status: completed
 changelog:
+  - "3.8 (2026-12-12): cmds-vault v1.4.0 — 6 core files (DESIGN row added, AGENTS.md no longer imported into Claude Code), pointer to AGENTS.md for other harnesses and a first-run check, canonical command location stated once (94. Agent Settings, .claude links), satellite path placeholder, 87 subcategories, 97. Templates, heredoc fix, wikiVaultRelated, sourceInbox listed with the v2 fields, DESIGN added to the system-file attribution list."
   - "3.7 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "3.6 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "3.5 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -39,18 +40,25 @@ changelog:
   - "3.0 (2026-04-01): @include 기반 공통 규칙 분리, 9개 아키텍처 패턴 적용"
 ---
 
-> **🔄 Last Updated: 2026-05-30** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
+> **🔄 Last Updated: 2026-12-12** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work) (canonical CMDS conventions by 구요한 / Yohan Koo)
 
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this CMDS-conventions vault.
 
-> **📌 Related System Files (5 Core Files)** — `precedence` 순서대로 로드
-> - @CLAUDE.md → [[CLAUDE]] - Technical implementation (precedence: 1)
-> - @AGENTS.md → [[AGENTS]] - Other AI agents guide (precedence: 2)
+> **📌 Related System Files (6 Core Files)** — `precedence` 순서. 이 세션에 자동으로 import 되는 것은 CMDS 뿐이다(`@CMDS.md`). Guide 와 Head Quarter 는 필요할 때 읽고, AGENTS 는 다른 하네스용이며, DESIGN 은 시각 산출물을 만들기 전에 읽는다
+> - [[CLAUDE]] - Technical implementation, this file (precedence: 1)
+> - [[AGENTS]] - Other AI agents guide (precedence: 2)
 > - @CMDS.md → [[CMDS]] - System philosophy & context (precedence: 3)
-> - @🏛 CMDS Guide → [[🏛 CMDS Guide]] - Standards & templates (precedence: 4)
-> - @🏛 CMDS Head Quarter → [[🏛 CMDS Head Quarter]] - Navigation hub (precedence: 5)
+> - [[🏛 CMDS Guide]] - Standards & templates (precedence: 4)
+> - [[🏛 CMDS Head Quarter]] - Navigation hub (precedence: 5)
+> - [[DESIGN]] - Visual language spec (precedence: 6)
+
+> **Other harnesses**: Codex, Antigravity, Gemini CLI, Cursor, Windsurf, OpenCode and similar agents follow [[AGENTS]], not this file. It holds the rule-file table, how to run the 8 CMDS operations in each harness, and the tool-name translation. When both files exist, Claude Code reads only `CLAUDE.md`.
+>
+> **First-run check**: if `.claude/commands` is not a folder (common after unzipping a release or cloning on Windows), the links are not set up and the slash commands will not appear. Run once: `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"` (macOS / Linux) or `powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-agent-links.ps1"` (Windows).
+>
+> **Bundled skills**: the skills in `90. Settings/91. Skills/<name>/SKILL.md` (cmds-onboarding, gobi-onboarding, md-to-pdf and others) are not registered with the `Skill` tool, because `.claude/skills` ships empty. When the user names one (for example "cmds onboarding"), read its `SKILL.md` and follow it. To register a skill, copy or link its folder into `90. Settings/94. Agent Settings/claude/skills/`.
 
 <!-- STATIC: 아래 내용은 거의 변경되지 않는 규칙입니다. AI는 높은 신뢰도로 캐시할 수 있습니다. -->
 
@@ -104,7 +112,7 @@ This is a **CMDS-conventions starter vault** for personal knowledge work. It imp
 The CMDS conventions originate from 구요한 (Yohan Koo)'s 10,000+ note vault — see canonical reference at [system.cmdspace.work](https://system.cmdspace.work). This starter is the class-friendly graft of those conventions plus optional Gobi Desktop integration.
 
 > **Personal context (two distinct authorship identities)**:
-> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution. **Do not change.**
+> - **System files** (CLAUDE/AGENTS/CMDS/Guide/HQ/DESIGN/WELCOME/README, slash commands, rules, skills): `author: [[구요한]]` — upstream attribution. **Do not change.**
 > - **User-created notes** (BRAIN.md, daily/permanent/literature notes, captures, your templates): `author: [[Me]]` is a placeholder. Run the WELCOME ritual ([[WELCOME]]) once to batch-replace `[[Me]]` with your name in **user-scope only**. The cmds-onboarding skill automates this with the same scope.
 
 ## 💻 Working Environments
@@ -148,7 +156,7 @@ The CMDS conventions originate from 구요한 (Yohan Koo)'s 10,000+ note vault �
 | `<vault-name>` | `<absolute-path>` | <purpose> | [[🛰 <Vault Name> Satellite Vault]] |
 
 예시 (구요한 메인 볼트의 경우):
-| `CMDS_LLM_Wiki` | `/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki` | Karpathy LLM Wiki pattern (3-Layer: Raw Sources / Wiki / Schema). LLM ingests external sources and compiles them into a persistent wiki. | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
+| `CMDS_LLM_Wiki` | `~/Obsidian/CMDS_LLM_Wiki` | Karpathy LLM Wiki pattern (3-Layer: Raw Sources / Wiki / Schema). LLM ingests external sources and compiles them into a persistent wiki. | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
 -->
 
 ### Cross-Vault Reference Convention
@@ -162,7 +170,11 @@ Obsidian does not support direct wikilinks between vaults. Use the following:
 source-vault: <satellite-vault-name>
 related:
   - "[[🛰 <Vault Name> Satellite Vault]]"  # always link the entry point
+wikiVaultRelated:                          # clickable links to concrete satellite pages
+  - "[<Vault Name>: <page name>](obsidian://advanced-uri?vault=<satellite-vault-name>&filepath=<URL-encoded path>.md)"
 ```
+
+`wikiVaultRelated` is the mothership → satellite field (advanced-uri markdown links). The reverse direction, satellite → mothership, uses `mainVaultRelated`. Format details: `.claude/rules/wikilink-rules.md` (cross-vault section).
 
 ```markdown
 # Body text (concrete satellite pages)
@@ -196,7 +208,7 @@ Satellite notes use `source-vault: <this-vault-name>` and body text like `→ <T
 **불가능한 것**:
 
 ```
-❌ [[Other Vault Page]] 직접 wikilink — 볼트 경계 못 넘음 (반드시 텍스트 참조 사용)
+❌ [[Other Vault Page]] 직접 wikilink — 볼트 경계 못 넘음 (advanced-uri 링크 또는 텍스트 참조 사용)
 ```
 
 **도구 선택 규칙**:
@@ -207,13 +219,13 @@ Satellite notes use `source-vault: <this-vault-name>` and body text like `→ <T
 | 추상 쿼리 / 의미 검색 / 관련 개념 묶음 | semantic search MCP (qmd 등) | cross-reference 자동 surfacing |
 | 키워드는 명확하지만 어디 있는지 모름 | lexical 먼저, fallback semantic | 키워드 매칭 + 의미 보강 |
 
-**인용 표기**: 본문에서는 `→ <Vault Name>: {page name}` 텍스트 참조로 크로스-볼트 링크 표시.
+**인용 표기**: 본문의 가벼운 언급은 `→ <Vault Name>: {page name}` 텍스트 참조, 클릭해서 열어야 하는 참조는 frontmatter `wikiVaultRelated` 의 advanced-uri 링크.
 
 ---
 
 ## CMDS Process Command Suite (2026-04-14+)
 
-This vault has 8 slash commands aligned with the **CMDS Process** (Connect → Merge → Develop → Share). They live in `.claude/commands/` and (optionally) `90. Settings/94. Agent Settings/claude/commands/`.
+This vault has 8 slash commands aligned with the **CMDS Process** (Connect → Merge → Develop → Share). The canonical files are `90. Settings/94. Agent Settings/claude/commands/<op>.md`. `.claude/commands` is a relative symlink to that folder, so `.claude/commands/<op>.md` is the same file, not a copy. Edit the command in either path and both change. The same holds for `.claude/{agents,rules,skills}`, and `.agents/skills` links to `90. Settings/94. Agent Settings/agents/skills` (thin routers that let other harnesses reach the same specs).
 
 ### Command Map
 
@@ -265,7 +277,7 @@ inbox 항목 빠르게 분류·등록
 - **Automation density per command**: `/connect` auto-pilots with minimal user input; `/merge` deliberately preserves multi-dialog because synthesis involves information loss; `/develop` and `/share` ask only at the type/format decision; `/lint` and `/status` are zero-dialog.
 - **`AskUserQuestion` everywhere**: stage commands use the MCP tool with multiSelect where applicable, max 4 options per question. Always include a "(Recommended)" first option based on context.
 - **CMDS categorization is metadata, not folders**: there is no `100/`, `200/`, etc. physical folder. Notes live in the existing folder structure (`30. Permanent Notes/`, `60. Collections/`, etc.) and are categorized via `CMDS:` and `index:` frontmatter.
-- **All commands honor pre-flight rules**: `frontmatter-standard.md`, `wikilink-rules.md`, `indentation-rules.md`, `file-creation-rules.md`. New v2 fields introduced: `mergePurpose`, `sourceNotes`, `mainVaultRelated`, `developSources`, `shareSourceNotes`, `shareFormat`, `sharePurpose`, `queryOrigin`, `querySources`.
+- **All commands honor pre-flight rules**: `frontmatter-standard.md`, `wikilink-rules.md`, `indentation-rules.md`, `file-creation-rules.md`. New v2 fields introduced: `mergePurpose`, `sourceNotes`, `wikiVaultRelated`, `developSources`, `shareSourceNotes`, `shareFormat`, `sharePurpose`, `queryOrigin`, `querySources`, `sourceInbox`.
 
 ### Typical Session Patterns
 
@@ -319,7 +331,7 @@ This vault has **6 core system files** that work together to provide complete gu
 	- CMDS Process (Connect → Merge → Develop → Share)
 
 - **Use [[🏛 CMDS Head Quarter]]**: For navigation
-	- Quick access to all 91 subcategories
+	- Quick access to all 87 subcategories
 
 - **Use [[🏛 CMDS Guide]]**: For standards compliance
 	- Required Properties format
@@ -392,7 +404,7 @@ Common types in a CMDS vault:
 	- `status:` - unread/reading/inProgress/completed/archived
 
 ### Note Templates
-Templates can live in `90. Settings/91. Templates/` (not shipped by default in this starter — create as needed). Reference templates from the [[🏛 CMDS Guide]] "Properties Template Examples" section.
+Templates can live in `90. Settings/97. Templates/` (not shipped by default in this starter — create as needed). Reference templates from the [[🏛 CMDS Guide]] "Properties Template Examples" section.
 
 ### Special Characters in Titles
 The vault uses emoji prefixes systematically:
@@ -417,8 +429,8 @@ Full rules: `.claude/rules/mermaid-rules.md`
 
 ### AI Integration
 - Claude Code via slash commands in `.claude/commands/` (8개: connect/merge/develop/share/inbox/lint/query/status)
-- Other AI assistants — Gemini CLI, Codex, Cursor — read AGENTS.md
-- Agent settings: `.claude/{agents,commands,rules,skills}/` 가 default 위치. Multi-machine sync 시 `90. Settings/94. Agent Settings/claude/` 를 원본으로 두고 symlink 권장 (자세한 절차는 `.claude/rules/directory-structure.md` 참조)
+- Other AI assistants — Codex, Antigravity, Gemini CLI, Cursor, Windsurf, OpenCode — read AGENTS.md
+- Agent settings: 정본은 `90. Settings/94. Agent Settings/` 이고 `.claude/{agents,commands,rules,skills}` 와 `.agents/skills` 는 그 폴더로 가는 상대경로 symlink (위 "CMDS Process Command Suite" 머리말 참조). 링크가 끊겼으면 `setup-agent-links.sh` / `.ps1` 을 다시 돌린다. 자세한 구조는 `.claude/rules/directory-structure.md`
 
 ### Automation (선택)
 - n8n / Make.com workflows
@@ -489,7 +501,7 @@ obsidian eval code="<javascript>"                   # JS 실행 (app.vault 등 �
 ### Note Creation with Proper Metadata
 
 ```bash
-cat > "00. Inbox/$(date +%Y-%m-%d)-new-note.md" << 'EOF'
+cat > "00. Inbox/$(date +%Y-%m-%d)-new-note.md" << EOF
 ---
 type: note
 aliases: []

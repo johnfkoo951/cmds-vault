@@ -105,7 +105,7 @@ status: active
 ---
 ```
 
-Naming (matches upstream):
+Naming (sources and wiki pages match upstream v1.3.0; query files do not: upstream names them `YYYY-MM-DD-Q-{question}.md`, so rename them when you graduate):
 
 | Layer | Pattern | Example |
 |-------|---------|---------|
@@ -115,7 +115,7 @@ Naming (matches upstream):
 
 Categories: `11. Articles` / `12. Papers` / `13. Books` / `14. Transcripts` / `15. Clippings` (auto-detected from Inbox subfolder, Web Clipper frontmatter, or content inference).
 
-CJK person entities use the native script as filename; romanization goes in `aliases`. Other naming: see [cmds-llm-wiki v1.3.0 CLAUDE.md](../../../../../cmds-llm-wiki-v1.3.0/CLAUDE.md) (the graduation target).
+CJK person entities use the native script as filename; romanization goes in `aliases`. Other naming: see [cmds-llm-wiki v1.3.0 CLAUDE.md](https://github.com/johnfkoo951/cmds-llm-wiki/blob/v1.3.0/CLAUDE.md) (the graduation target).
 
 ## Core principles (inherited from Karpathy + upstream + CMDS integration)
 

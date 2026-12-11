@@ -1,7 +1,9 @@
 ---
-description: Synthesize multiple inbox/Theme notes into ONE integrated 200 Literature note (Concept, Framework, Literature Review, or Personal Insight). N→1 fan-in workflow with multi-dialog checkpoints — purpose gate, candidate confirmation, angle selection, draft review.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__qmd__query, mcp__qmd__get
+description: "Synthesize multiple inbox/Theme notes into ONE integrated 200 Literature note (Concept, Framework, Literature Review, or Personal Insight). N→1 fan-in workflow with multi-dialog checkpoints — purpose gate, candidate confirmation, angle selection, draft review."
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, Skill, mcp__qmd__query, mcp__qmd__get
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /merge — CMDS Merge Stage (Synthesize → 200 Literature)
 
@@ -18,7 +20,7 @@ Take N candidate notes (from inbox, 100 Themes, daily notes, GenAI chats) and we
 - A **theme name / topic / keyword** (semantic — qmd will find candidates)
 - A **scope path** (e.g., `02. Clippings`, or `30. Permanent Notes` for Theme-only merge)
 - A **comma-separated file list** for explicit candidate selection
-- **Blank**: invoke `/inbox` first
+- **Blank**: invoke `/inbox` first (through the `Skill` tool)
 
 ## 200 Literature Subcategory Routing
 
@@ -278,7 +280,7 @@ Write the final note to `30. Permanent Notes/{title}.md` with frontmatter:
 type: note
 aliases:
   - {alternative names if any}
-description: {English 1-2 sentences — what this note synthesizes + when to reference}
+description: "{English 1-2 sentences — what this note synthesizes + when to reference}"
 author:
   - "[[Me]]"
 date created: {today YYYY-MM-DD}
@@ -298,8 +300,10 @@ sourceNotes:
 related:
   - "[[Mothership related 1]]"
   - "[[Mothership related 2]]"
-mainVaultRelated:
-  - "→ LLM Wiki: {satellite page name}"  # cross-vault text refs
+wikiVaultRelated:  # optional — only when a satellite wiki vault is in use
+  - "[LLM Wiki: {satellite page name}](obsidian://advanced-uri?vault=CMDS_LLM_Wiki&filepath={URL-encoded path}.md)"
+  # vault= is your satellite vault's name. Without the Advanced URI plugin use obsidian://open?vault=...&file={path without .md}
+  # Format: .claude/rules/wikilink-rules.md §6
 ---
 ```
 
@@ -308,7 +312,8 @@ mainVaultRelated:
 - [ ] All wikilinks in YAML quoted
 - [ ] Emoji prefixes preserved in `[[]]`
 - [ ] All 7 required properties present
-- [ ] `description` is English
+- [ ] `description` is English and wrapped in double quotes
+- [ ] `wikiVaultRelated` (if used) points to wiki files that exist, with percent-encoded paths per wikilink-rules §6. `mainVaultRelated` is the wiki → mothership direction and does not go on this note
 
 ### Step 10: Update Source Notes (Back-link)
 

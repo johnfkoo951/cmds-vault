@@ -8,7 +8,7 @@ description: "First-read onboarding doc for the CMDS starter vault. Walks throug
 author:
   - "[[구요한]]"
 date created: 2026-04-28
-date modified: 2026-05-30
+date modified: 2026-12-12
 tags:
   - CMDS
   - onboarding
@@ -50,10 +50,10 @@ Before doing anything, skim the 6 system files. You don't need to memorize — j
 | # | File | Why read it |
 |---|------|-------------|
 | 1 | **[[CMDS]]** (precedence 3) | The "story" — what CMDS is, the 9 categories explained, the 4-stage Process |
-| 2 | **[[🏛 CMDS Head Quarter]]** (precedence 5) | A flat list of all 91 sub-categories — your map |
+| 2 | **[[🏛 CMDS Head Quarter]]** (precedence 5) | A flat list of all 87 sub-categories — your map |
 | 3 | **[[🏛 CMDS Guide]]** (precedence 4) | The standards — Properties, naming, file prefixes (you'll come back here often) |
 | 4 | **[[CLAUDE]]** (precedence 1) | Technical rules for Claude Code (skim only if you'll use Claude Code) |
-| 5 | **[[AGENTS]]** (precedence 2) | Same as #4 but for Gemini CLI / Codex / Cursor / etc. |
+| 5 | **[[AGENTS]]** (precedence 2) | Same as #4 but for Codex / Antigravity / Gemini CLI / Cursor / etc. (rule files to read, how to run the 8 operations, tool-name translation) |
 | 6 | **[[DESIGN]]** (precedence 6) | Visual language spec — CI color tokens, Anti-Slop rules, template catalog (skim if you'll make slides / PDFs / web) |
 
 > 💡 **`precedence`** is the load order if multiple AI assistants are reading docs. Lower number = read first. CLAUDE.md (1) is the most authoritative for code workflows; HQ (5) is just navigation.
@@ -73,7 +73,7 @@ Before doing anything, skim the 6 system files. You don't need to memorize — j
 
 This starter vault has **two kinds of `author:` field**:
 
-1. **System file authorship** = `[[구요한]]` (the original CMDS author). This is **attribution** — it identifies who wrote the system files (CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, WELCOME.md, README.md), the slash commands, the rules, and the skills. **Do not change these.** When you publish or fork your vault, this attribution should remain `[[구요한]]` so the upstream lineage is preserved.
+1. **System file authorship** = `[[구요한]]` (the original CMDS author). This is **attribution** — it identifies who wrote the system files (CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, DESIGN.md, WELCOME.md, README.md), the slash commands, the rules, and the skills. **Do not change these.** When you publish or fork your vault, this attribution should remain `[[구요한]]` so the upstream lineage is preserved.
 
 2. **Your-note authorship** = `[[Me]]` placeholder, which the onboarding flow batch-replaces with `[[<Your Name>]]`. This appears in templates and example frontmatters that *you* will use when creating your own notes (daily notes, permanent notes, BRAIN.md, captures). **These should become your name.**
 
@@ -104,13 +104,13 @@ Open this vault folder in Claude Code (`cd <vault-path> && claude`). Then paste 
 > - `BRAIN.md` and `BRAIN_PROMPT.md` (your Brain identity)
 > - `00. Inbox/` (any notes you've started)
 > - `30. Permanent Notes/`, `20. Literature Notes/`, `60. Collections/` (your captures)
-> - `90. Settings/91. Templates/` (note templates you'll use)
+> - `90. Settings/97. Templates/` (note templates you'll use, if you created the folder)
 >
 > EXCLUDE (these are system-file authorship — leave their author fields as `[[구요한]]`):
-> - vault root system files: CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, WELCOME.md, README.md
+> - vault root system files: CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, DESIGN.md, WELCOME.md, README.md
 > - `.claude/commands/`, `.claude/rules/`
-> - `90. Settings/94. Agent Settings/claude/` (canonical copy — `.claude/commands/` and `.claude/rules/` are symlinks to it)
-> - `90. Settings/91. Skills/` (cmds-onboarding, gobi-onboarding, gobi-cli, daily-book-update)
+> - `90. Settings/94. Agent Settings/` (canonical agent settings — `.claude/commands/`, `.claude/rules/` and `.agents/skills/` are symlinks into it)
+> - `90. Settings/91. Skills/` (all 15 bundled skills, e.g. cmds-onboarding, gobi-onboarding, gobi-cli, daily-book-update)
 > - `90. Settings/92. Prompts/`
 >
 > Note: Body-text occurrences of `[[Me]]` inside the EXCLUDE files (e.g. example frontmatter snippets showing what your notes should look like) should also remain unchanged — they are *placeholders for your future notes*, not authorship of the system file itself.
@@ -124,17 +124,17 @@ Or, if you prefer the shell:
 cd <your-vault-path>
 
 # Preview first (limited to user-personalization scope)
-grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates" 2>/dev/null
+grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates" 2>/dev/null
 
 # Run the replace (only in user-scope dirs/files; system files untouched)
-for target in BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates"; do
+for target in BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates"; do
   if [ -e "$target" ]; then
     find "$target" -name '*.md' -type f -exec sed -i '' 's/\[\[Me\]\]/[[Your Name]]/g' {} + 2>/dev/null
   fi
 done
 
 # Verify zero residue in user scope
-grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/91. Templates" 2>/dev/null && echo "REMAINING ABOVE" || echo "USER-SCOPE CLEAN"
+grep -rn '\[\[Me\]\]' --include='*.md' BRAIN.md BRAIN_PROMPT.md "00. Inbox" "30. Permanent Notes" "20. Literature Notes" "60. Collections" "90. Settings/97. Templates" 2>/dev/null && echo "REMAINING ABOVE" || echo "USER-SCOPE CLEAN"
 ```
 
 > **Why a wikilink?** Author as `[[Your Name]]` means you can later create a People note `Your Name.md` in `60. Collections/61. People/`, and Obsidian's backlink panel will show every note you authored. This is a standard CMDS pattern.
@@ -168,7 +168,11 @@ If you don't plan to use Gobi yet, BRAIN.md still acts as your "About Me" page i
 
 ## 🚀 Step 2 — Try the CMDS Process commands (5 min)
 
-The vault ships 8 slash commands that operate the CMDS Process. They live in `.claude/commands/`. To use them, open this vault in Claude Code (`claude` from terminal), then type `/<command>`.
+The vault ships 8 slash commands that operate the CMDS Process. The canonical files are in `90. Settings/94. Agent Settings/claude/commands/`, and `.claude/commands` is a symlink to that folder. To use them, open this vault in Claude Code (`claude` from terminal), then type `/<command>`.
+
+> **Using another agent (Codex, Antigravity, Gemini CLI, Cursor, Windsurf, OpenCode …)?** Those agents read [[AGENTS]], not CLAUDE.md. It tells them which rule files to read, how each harness calls the 8 operations (for example `$connect` in Codex, plain language in Gemini CLI), and how to translate the tool names. The steps below are written for Claude Code; in another agent, ask for the same operation the way AGENTS.md describes.
+>
+> **Commands or skills not showing up?** If you unzipped a release or cloned on Windows, the links `.claude/*` and `.agents/skills` may be plain files instead of folders. Run the setup script once from the vault root: `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"` on macOS / Linux, or `powershell -ExecutionPolicy Bypass -File "90. Settings\94. Agent Settings\setup-agent-links.ps1"` on Windows.
 
 ### 2A. Quick orientation (zero dialogs)
 

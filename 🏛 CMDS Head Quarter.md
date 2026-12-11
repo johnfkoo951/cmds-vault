@@ -3,11 +3,11 @@ type: CMDS
 aliases:
   - CMDS HQ
   - Head Quarter
-description: "Central navigation hub for the CMDS vault. Provides links to 91 sub-categories across 9 main categories (100-900), a CMDS Process summary, vault folder structure (00-90), and working environment placeholder. Reference when navigating the vault or locating a specific category."
+description: "Central navigation hub for the CMDS vault. Provides links to 87 sub-categories across 9 main categories (100-900), a CMDS Process summary, vault folder structure (00-90), and working environment placeholder. Reference when navigating the vault or locating a specific category."
 author:
   - "[[구요한]]"
 date created: 2025-10-23T01:59
-date modified: 2026-10-31
+date modified: 2026-12-05
 tags:
   - CMDS
   - system
@@ -22,9 +22,10 @@ optional-for:
   - code-generation
 token-estimate: 1800
 index: "[[🏛 CMDS Guide]]"
-version: "1.6"
+version: "1.7"
 status: completed
 changelog:
+  - "1.7 (2026-12-05): cmds-vault v1.4.0 — subcategory count corrected from 91 to 87 (unique second-level links in this file), satellite example path replaced with a placeholder, command definition location stated as canonical in 94. Agent Settings, banner date."
   - "1.6 (2026-10-31): Synced frontmatter from mothership v4.13.0–v4.16.0 (점폴더 동기화 정책·컨텍스트 다이어트 / Pele 다이어그램 시스템 / 학술 인용 규칙·내보내기 산출물 볼트 밖 / Guide 태그 노이즈 정리 / 2026-10-30 전수 감사 4회차 픽스) — date modified bumped. Starter body unchanged."
   - "1.5 (2026-09-21): Synced frontmatter from mothership v4.12.0 (agent scope 분리 — project-scope vs user-scope symlink 계층) — date modified bumped. Starter body unchanged."
   - "1.4 (2026-08-17): Synced frontmatter from mothership v4.10.0 (Periodic Agent Notes) — date modified bumped. Starter body unchanged."
@@ -34,18 +35,18 @@ changelog:
   - "1.0 (2026-03-15): CMDS Process 설명 추가, Vault Folders 섹션 추가"
 ---
 
-> **🔄 Last Updated: 2026-05-30** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work)
+> **🔄 Last Updated: 2026-12-05** | Upstream reference: [system.cmdspace.work](https://system.cmdspace.work)
 
 <!-- focus-lens-start -->
 <!-- This section is auto-managed by the cmds-maintenance skill (90. Settings/91. Skills/cmds-maintenance/SKILL.md).
      Run "cmds maintenance" or "focus lens refresh" in Claude Code to refresh.
      To disable, delete everything between focus-lens-start and focus-lens-end (including markers).
-     Until first refresh, this lens is empty — the full 91-category navigation continues below. -->
+     Until first refresh, this lens is empty — the full 87-subcategory navigation continues below. -->
 <!-- focus-lens-end -->
 
 Links:: [[🏛 CMDS Head Quarter]] | [[🏛 CMDS Guide]]
 
-> 💡 처음 시작하면 아래 91개 카테고리는 모두 빈 wikilink 입니다. 본인이 사용하면서 필요한 곳부터 노트를 만들어 채워나가세요. **빈 링크를 클릭하면 Obsidian이 자동으로 빈 노트를 생성** 하니, 의도치 않게 클릭하지 않도록 주의.
+> 💡 처음 시작하면 아래 87개 서브카테고리는 모두 빈 wikilink 입니다. 본인이 사용하면서 필요한 곳부터 노트를 만들어 채워나가세요. **빈 링크를 클릭하면 Obsidian이 자동으로 빈 노트를 생성** 하니, 의도치 않게 클릭하지 않도록 주의.
 
 ## CMDS
 
@@ -174,7 +175,7 @@ Links:: [[🏛 CMDS Head Quarter]] | [[🏛 CMDS Guide]]
 ## CMDS Process Commands (2026-04-14+)
 
 > [!tip] CMDS Process의 operational verbs
-> 4단계 프로세스 각각에 대응하는 슬래시 커맨드. Claude Code 세션에서 `/command` 형태로 실행. 정의 파일: `.claude/commands/` 또는 `90. Settings/94. Agent Settings/claude/commands/`
+> 4단계 프로세스 각각에 대응하는 슬래시 커맨드. Claude Code 세션에서 `/command` 형태로 실행. 정의 파일의 정본: `90. Settings/94. Agent Settings/claude/commands/` (`.claude/commands` 는 이 폴더를 가리키는 symlink). 다른 에이전트에서 부르는 법은 [[AGENTS]] 참조
 
 #### Stage Commands
 - `/connect` — inbox 항목을 [[📖 100 Themes]] stub 으로 빠르게 등록 (자동 분류/중복제거)
@@ -204,7 +205,7 @@ Links:: [[🏛 CMDS Head Quarter]] | [[🏛 CMDS Guide]]
 - `60. Collections/` — People, Organization, Meetings, Spirituality, Preferences
 - `70. Outputs/` — Published, Presentations, Courses, Projects, Consulting
 - `80. References/` — Attachment, 웹 아티클, Zotero, 도서
-- `90. Settings/` — Skills, Prompts, Agent Settings, Templates
+- `90. Settings/` — Skills, Prompts, Gobi Settings, Agent Settings
 
 ## Working Environments
 
@@ -231,7 +232,7 @@ Links:: [[🏛 CMDS Head Quarter]] | [[🏛 CMDS Guide]]
 | `<vault-name>` | `<absolute-path>` | <목적> | [[🛰 <Vault Name> Satellite Vault]] |
 
 예시 (구요한 메인 볼트의 경우):
-| `CMDS_LLM_Wiki` | `/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki` | Karpathy LLM Wiki 패턴 — LLM이 raw source를 컴파일하여 영속 위키 유지 | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
+| `CMDS_LLM_Wiki` | `~/Obsidian/CMDS_LLM_Wiki` | Karpathy LLM Wiki 패턴 — LLM이 raw source를 컴파일하여 영속 위키 유지 | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
 
 사용 기준: 외부 자료(기사·논문·전사)를 LLM이 통합 관리하는 주제별 deep-dive는 satellite에, 그 외 PKM은 메인 볼트에.
 Cross-reference 규약: satellite 진입점 노트의 "Cross-Reference Convention" 섹션 참조.

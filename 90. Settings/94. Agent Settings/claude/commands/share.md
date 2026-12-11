@@ -1,7 +1,9 @@
 ---
 description: "Orchestrate output creation by auto-delegating to existing skills (tone-writer, markdown-slides, pptx-cmds, write-post, social-media-content-adapter, business-docs, etc.) based on target format. Picks the right skill from source notes + user-specified format. Adapt the routing map to whatever skills you have installed."
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Skill, mcp__qmd__query
+allowed-tools: Read, Edit, Glob, Grep, AskUserQuestion, Skill, mcp__qmd__query
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /share — CMDS Share Stage (Orchestrate Output Skills)
 
@@ -38,6 +40,8 @@ The Share stage takes accumulated knowledge (200 Literature, 600 Specialties) an
 | 웹 페이지 / 랜딩 페이지 | `cmdspace-web-builder` 또는 `minimal-homepage` | 806 Webpages |
 | Docusaurus 사이트 | `obsidian-docusaurus-builder` | 806 Webpages |
 | Vercel 배포 | `vercel-deployer` | (deployment) |
+
+> **Installed skills only.** The map lists skills by name, and most of them do not ship with this starter (of the skills above, only `md-to-pdf` is bundled, in `90. Settings/91. Skills/`). Delegate only to a skill that is installed: it shows up in your harness's skill list, or a `SKILL.md` for it exists under `.claude/skills/<name>/`, `.agents/skills/<name>/` or `90. Settings/91. Skills/<name>/`. If the skill for the chosen format is not installed, do not write the content inside `/share` instead. Tell the user which skill is missing, name the installed skills that could do the job (if any), and continue only with the one they pick. A skill that exists only under `90. Settings/91. Skills/<name>/` is not registered with the `Skill` tool: read its `SKILL.md` and follow it instead of calling `Skill`.
 
 ## Process
 
@@ -107,7 +111,9 @@ This becomes the briefing material passed to the delegated skill.
 
 ### Step 5: Delegate via Skill
 
-Invoke the chosen skill via the `Skill` tool:
+First confirm the chosen skill is installed (see **Installed skills only** under the routing map). If it is not, tell the user and do not delegate until they pick an installed skill.
+
+Invoke the chosen skill via the `Skill` tool (for a skill that exists only under `90. Settings/91. Skills/`, read its `SKILL.md` and follow it):
 
 ```
 Skill(skill: "<your-newsletter-skill>", args: "<source content + briefing>")  # e.g., thebetter-writer
@@ -131,6 +137,8 @@ Most output skills handle their own save location. `/share` confirms:
 - 706/710 SNS → `70. Outputs/71. Published/` with platform tag
 - 806 Webpages → check `70. Outputs/74. Projects/` or DEV folder
 
+The `70. Outputs/7N. …/` sub-folders are not shipped with the starter. Create one the first time you need it.
+
 If the delegated skill doesn't save to the right CMDS-aligned location, **propose the move** but don't auto-move (let user decide).
 
 ### Step 7: Frontmatter Patch (if delegated skill produced a note)
@@ -143,7 +151,7 @@ index: "[[🏷 {Index Note}]]"            # e.g., [[🏷 Draft Article]] / [[�
 shareSourceNotes:
   - "[[Source synthesis 1]]"
 shareFormat: "{format}"
-sharePurpose: "{briefly why this share happened — e.g., 4월 LG CNS 강의용}"
+sharePurpose: "{briefly why this share happened — e.g., 4월 사내 워크숍 강의용}"
 ```
 
 If the skill already wrote frontmatter, add only the missing `shareSourceNotes` / `shareFormat` / `sharePurpose` fields (don't overwrite existing properties).
@@ -207,6 +215,7 @@ Next suggestion:
 - ❌ Forcing the user through Dialog 1 when format is already specified in `$ARGUMENTS` — respect explicit user input.
 - ❌ Auto-moving the output to a different CMDS folder — propose, don't move. User controls final placement.
 - ❌ Choosing the wrong skill (e.g., a generic `tone-writer` when a specific signature-newsletter skill exists for the user's voice).
+- ❌ Delegating to a skill that is not installed, or writing the output yourself because the skill is missing — tell the user which skill is missing instead.
 
 ## Notes
 

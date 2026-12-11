@@ -1,7 +1,9 @@
 ---
-description: Snapshot of vault health by CMDS Process stage — counts per stage, recent activity, inbox size, lint hotspots. Read-only one-screen summary. Use as a weekly/daily check-in before deciding what to /connect or /merge.
+description: "Snapshot of vault health by CMDS Process stage — counts per stage, recent activity, inbox size, lint hotspots. Read-only one-screen summary. Use as a weekly/daily check-in before deciding what to /connect or /merge."
 allowed-tools: Read, Glob, Grep, Bash
 ---
+
+> **Other harnesses**: this spec is written with Claude Code tool names (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `AskUserQuestion`, `Skill`), so outside Claude Code map them with the Tool translation table in `AGENTS.md`.
 
 # /status — CMDS Vault Stage Snapshot
 
@@ -56,8 +58,8 @@ find "{vault root}" -name "*.md" -mtime -7 -type f | awk -F'/' '{print $NF}' | h
 
 ### Step 4: System File Freshness
 
-Check `date modified` on the 5 system files:
-- CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md
+Check `date modified` on the 6 system files:
+- CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide.md, 🏛 CMDS Head Quarter.md, DESIGN.md
 
 Flag any unchanged > 30 days.
 
@@ -71,7 +73,7 @@ Flag any unchanged > 30 days.
    01. Daily Notes      {n} files
    02. Clippings        {n} files  ← largest
    03. AI Agent         {n} files
-   06. GenAI Chats      {n} files
+   08. Capture          {n} files
    ...
    Total inbox          {N} files
 
@@ -99,7 +101,7 @@ Flag any unchanged > 30 days.
    CLAUDE.md            {date}  ({age}d)
    CMDS.md              {date}  ({age}d)
    ...
-   ⚠ {file} — {age}d (consider /refresh-context)
+   ⚠ {file} — {age}d (review and update)
 
 💡 Suggested next action
    • Inbox 02. Clippings 적체 → /inbox 02. Clippings → /merge
